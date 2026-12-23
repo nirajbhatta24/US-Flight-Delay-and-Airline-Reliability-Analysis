@@ -1,0 +1,78 @@
+{
+    "algorithm": "Logistic Regression",
+    "experiment_id": "LR05",
+    "classification_type": "Binary Classification",
+    "selection_metric": "pr_auc",
+    "threshold_selection_metric": "f1_score",
+    "optimal_threshold": 0.22,
+    "decision_rule": "score >= threshold",
+    "target_variable": "label",
+    "class_definitions": {
+        "0": "Arrival delay below 15 minutes",
+        "1": "Arrival delay of 15 minutes or more"
+    },
+    "training_records": 342562,
+    "validation_records": 73925,
+    "reserved_test_records": 73149,
+    "training_end_date": "2026-03-07",
+    "validation_end_date": "2026-06-04",
+    "split_ratios": {
+        "training": 0.7,
+        "validation": 0.15,
+        "testing": 0.15
+    },
+    "categorical_features": [
+        "airline_code",
+        "origin",
+        "dest",
+        "weekday_name",
+        "sched_arr_hour_category"
+    ],
+    "numerical_features": [
+        "distance",
+        "sched_elapsed_time",
+        "dep_time_sin",
+        "dep_time_cos",
+        "month_sin",
+        "month_cos"
+    ],
+    "predictive_feature_count": 11,
+    "feature_dimensions": 760,
+    "class_weighted": false,
+    "parameters": {
+        "family": "binomial",
+        "maxIter": 2000,
+        "regParam": 0.001,
+        "elasticNetParam": 0.0,
+        "threshold": 0.22,
+        "tol": 1e-06,
+        "standardization": false
+    },
+    "source_classifier_path": "models/tuned_models/LR05",
+    "source_preprocessing_path": "models/ml_preprocessing_pipeline",
+    "final_pipeline_path": "models/final_delay_pipeline",
+    "pipeline_stages": [
+        "StringIndexerModel",
+        "OneHotEncoderModel",
+        "VectorAssembler",
+        "StandardScalerModel",
+        "VectorAssembler",
+        "LogisticRegressionModel"
+    ],
+    "validation_metrics": {
+        "tn": 30421,
+        "fp": 27381,
+        "fn": 4992,
+        "tp": 11131,
+        "accuracy": 0.5620831924247548,
+        "precision": 0.28902679684254257,
+        "recall": 0.6903802021956211,
+        "specificity": 0.5262966679353656,
+        "f1_score": 0.4074677404594124,
+        "balanced_accuracy": 0.6083384350654933,
+        "roc_auc": 0.6472984157207659,
+        "pr_auc": 0.3172958179850745
+    },
+    "native_prediction_mismatches": 0,
+    "total_model_configurations": 14
+}

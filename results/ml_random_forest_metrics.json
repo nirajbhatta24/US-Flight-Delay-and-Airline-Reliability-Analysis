@@ -1,0 +1,953 @@
+{
+    "model": "Random Forest",
+    "model_role": "Comparison Model 2",
+    "evaluation_dataset": "Validation",
+    "training_records": 342562,
+    "validation_records": 73925,
+    "feature_dimensions": 760,
+    "parameters": {
+        "numTrees": 50,
+        "maxDepth": 8,
+        "maxBins": 32,
+        "minInstancesPerNode": 20,
+        "impurity": "gini",
+        "featureSubsetStrategy": "sqrt",
+        "subsamplingRate": 1.0,
+        "bootstrap": true,
+        "seed": 42,
+        "maxMemoryInMB": 128
+    },
+    "number_of_trees": 50,
+    "total_nodes": 1232,
+    "average_tree_depth": 7.0,
+    "metrics": {
+        "tn": 57802,
+        "fp": 0,
+        "fn": 16123,
+        "tp": 0,
+        "accuracy": 0.7819005749070004,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1_score": 0.0,
+        "balanced_accuracy": 0.5,
+        "roc_auc": 0.6313191153386873,
+        "pr_auc": 0.301012755399966,
+        "training_time_seconds": 38.314878699951805,
+        "prediction_time_seconds": 1.9015138000249863
+    },
+    "feature_importance": [
+        {
+            "feature_index": 0,
+            "feature_name": "airline_code_encoded_WN",
+            "importance": 0.001264670681189581
+        },
+        {
+            "feature_index": 1,
+            "feature_name": "airline_code_encoded_DL",
+            "importance": 0.0005063969484553375
+        },
+        {
+            "feature_index": 2,
+            "feature_name": "airline_code_encoded_AA",
+            "importance": 0.006032448511391714
+        },
+        {
+            "feature_index": 3,
+            "feature_name": "airline_code_encoded_OO",
+            "importance": 0.0020108276318945052
+        },
+        {
+            "feature_index": 4,
+            "feature_name": "airline_code_encoded_UA",
+            "importance": 0.0015642122243772732
+        },
+        {
+            "feature_index": 5,
+            "feature_name": "airline_code_encoded_YX",
+            "importance": 0.00023681394625452265
+        },
+        {
+            "feature_index": 6,
+            "feature_name": "airline_code_encoded_MQ",
+            "importance": 0.0008818741497546534
+        },
+        {
+            "feature_index": 7,
+            "feature_name": "airline_code_encoded_AS",
+            "importance": 0.000466365229827872
+        },
+        {
+            "feature_index": 8,
+            "feature_name": "airline_code_encoded_OH",
+            "importance": 0.003275332299809868
+        },
+        {
+            "feature_index": 9,
+            "feature_name": "airline_code_encoded_B6",
+            "importance": 0.004506206249354393
+        },
+        {
+            "feature_index": 10,
+            "feature_name": "airline_code_encoded_F9",
+            "importance": 0.022806943401213198
+        },
+        {
+            "feature_index": 12,
+            "feature_name": "airline_code_encoded_G4",
+            "importance": 0.00020489755104364542
+        },
+        {
+            "feature_index": 15,
+            "feature_name": "origin_encoded_ORD",
+            "importance": 0.004290876062905947
+        },
+        {
+            "feature_index": 16,
+            "feature_name": "origin_encoded_DEN",
+            "importance": 0.0013027750725584765
+        },
+        {
+            "feature_index": 17,
+            "feature_name": "origin_encoded_ATL",
+            "importance": 0.00020068945298583717
+        },
+        {
+            "feature_index": 18,
+            "feature_name": "origin_encoded_DFW",
+            "importance": 0.003859776539956268
+        },
+        {
+            "feature_index": 19,
+            "feature_name": "origin_encoded_PHX",
+            "importance": 0.0007271684447056707
+        },
+        {
+            "feature_index": 20,
+            "feature_name": "origin_encoded_LAX",
+            "importance": 0.0012191108239416573
+        },
+        {
+            "feature_index": 21,
+            "feature_name": "origin_encoded_CLT",
+            "importance": 0.00020711728466702535
+        },
+        {
+            "feature_index": 22,
+            "feature_name": "origin_encoded_LAS",
+            "importance": 0.0002373002820863679
+        },
+        {
+            "feature_index": 24,
+            "feature_name": "origin_encoded_MCO",
+            "importance": 0.0024785127345641725
+        },
+        {
+            "feature_index": 25,
+            "feature_name": "origin_encoded_SFO",
+            "importance": 0.00014156585399903283
+        },
+        {
+            "feature_index": 26,
+            "feature_name": "origin_encoded_BOS",
+            "importance": 1.4374686534943976e-05
+        },
+        {
+            "feature_index": 27,
+            "feature_name": "origin_encoded_DCA",
+            "importance": 0.02285066575218091
+        },
+        {
+            "feature_index": 28,
+            "feature_name": "origin_encoded_LGA",
+            "importance": 0.0008197799176793509
+        },
+        {
+            "feature_index": 29,
+            "feature_name": "origin_encoded_DTW",
+            "importance": 0.0003295031045633028
+        },
+        {
+            "feature_index": 31,
+            "feature_name": "origin_encoded_SLC",
+            "importance": 0.0037611440463823607
+        },
+        {
+            "feature_index": 32,
+            "feature_name": "origin_encoded_IAH",
+            "importance": 1.6080710611256723e-05
+        },
+        {
+            "feature_index": 35,
+            "feature_name": "origin_encoded_BNA",
+            "importance": 6.583710422744468e-06
+        },
+        {
+            "feature_index": 36,
+            "feature_name": "origin_encoded_JFK",
+            "importance": 0.002131466006113636
+        },
+        {
+            "feature_index": 37,
+            "feature_name": "origin_encoded_BWI",
+            "importance": 0.000208490095567526
+        },
+        {
+            "feature_index": 38,
+            "feature_name": "origin_encoded_PHL",
+            "importance": 0.00022018537405278863
+        },
+        {
+            "feature_index": 39,
+            "feature_name": "origin_encoded_SAN",
+            "importance": 0.00020986923912253425
+        },
+        {
+            "feature_index": 40,
+            "feature_name": "origin_encoded_FLL",
+            "importance": 0.002592293004074474
+        },
+        {
+            "feature_index": 41,
+            "feature_name": "origin_encoded_AUS",
+            "importance": 0.0003717664705652488
+        },
+        {
+            "feature_index": 42,
+            "feature_name": "origin_encoded_TPA",
+            "importance": 0.00032084346817219276
+        },
+        {
+            "feature_index": 43,
+            "feature_name": "origin_encoded_MDW",
+            "importance": 0.0005158708439425515
+        },
+        {
+            "feature_index": 44,
+            "feature_name": "origin_encoded_DAL",
+            "importance": 0.0005436492712790793
+        },
+        {
+            "feature_index": 47,
+            "feature_name": "origin_encoded_HNL",
+            "importance": 0.0004332008092169189
+        },
+        {
+            "feature_index": 49,
+            "feature_name": "origin_encoded_IAD",
+            "importance": 7.76113886137014e-05
+        },
+        {
+            "feature_index": 51,
+            "feature_name": "origin_encoded_RDU",
+            "importance": 0.0002302306043111324
+        },
+        {
+            "feature_index": 52,
+            "feature_name": "origin_encoded_MSY",
+            "importance": 0.00018621361666240434
+        },
+        {
+            "feature_index": 54,
+            "feature_name": "origin_encoded_MCI",
+            "importance": 0.00012233732192106075
+        },
+        {
+            "feature_index": 55,
+            "feature_name": "origin_encoded_SJC",
+            "importance": 0.0007609160141648754
+        },
+        {
+            "feature_index": 58,
+            "feature_name": "origin_encoded_PIT",
+            "importance": 7.20319116243752e-05
+        },
+        {
+            "feature_index": 60,
+            "feature_name": "origin_encoded_CLE",
+            "importance": 0.00018886826883977048
+        },
+        {
+            "feature_index": 62,
+            "feature_name": "origin_encoded_SJU",
+            "importance": 0.00024302311374422713
+        },
+        {
+            "feature_index": 63,
+            "feature_name": "origin_encoded_OAK",
+            "importance": 0.0009963016759106773
+        },
+        {
+            "feature_index": 66,
+            "feature_name": "origin_encoded_BUR",
+            "importance": 0.0003374214371615446
+        },
+        {
+            "feature_index": 67,
+            "feature_name": "origin_encoded_JAX",
+            "importance": 0.000264376409631546
+        },
+        {
+            "feature_index": 71,
+            "feature_name": "origin_encoded_ABQ",
+            "importance": 0.0013307660268014616
+        },
+        {
+            "feature_index": 72,
+            "feature_name": "origin_encoded_OMA",
+            "importance": 2.8918554099745426e-05
+        },
+        {
+            "feature_index": 74,
+            "feature_name": "origin_encoded_OKC",
+            "importance": 7.164049574945601e-05
+        },
+        {
+            "feature_index": 76,
+            "feature_name": "origin_encoded_CHS",
+            "importance": 1.987262072070012e-05
+        },
+        {
+            "feature_index": 92,
+            "feature_name": "origin_encoded_LIH",
+            "importance": 0.002535389342360213
+        },
+        {
+            "feature_index": 94,
+            "feature_name": "origin_encoded_LGB",
+            "importance": 0.0005286892837716637
+        },
+        {
+            "feature_index": 97,
+            "feature_name": "origin_encoded_DSM",
+            "importance": 1.1885033845098792e-06
+        },
+        {
+            "feature_index": 100,
+            "feature_name": "origin_encoded_FAT",
+            "importance": 6.87990279035679e-05
+        },
+        {
+            "feature_index": 106,
+            "feature_name": "origin_encoded_ALB",
+            "importance": 0.00015472865731646366
+        },
+        {
+            "feature_index": 108,
+            "feature_name": "origin_encoded_BZN",
+            "importance": 2.4871121907670302e-05
+        },
+        {
+            "feature_index": 110,
+            "feature_name": "origin_encoded_HPN",
+            "importance": 0.00010436476416660675
+        },
+        {
+            "feature_index": 111,
+            "feature_name": "origin_encoded_SFB",
+            "importance": 0.0014776657782571555
+        },
+        {
+            "feature_index": 117,
+            "feature_name": "origin_encoded_MAF",
+            "importance": 5.131367594500534e-05
+        },
+        {
+            "feature_index": 120,
+            "feature_name": "origin_encoded_LEX",
+            "importance": 3.3566513442487335e-05
+        },
+        {
+            "feature_index": 128,
+            "feature_name": "origin_encoded_SBN",
+            "importance": 1.7946307436463468e-05
+        },
+        {
+            "feature_index": 132,
+            "feature_name": "origin_encoded_FSD",
+            "importance": 0.00021358692705136282
+        },
+        {
+            "feature_index": 133,
+            "feature_name": "origin_encoded_ASE",
+            "importance": 0.0002139359020127433
+        },
+        {
+            "feature_index": 147,
+            "feature_name": "origin_encoded_JAC",
+            "importance": 0.00011057349632076484
+        },
+        {
+            "feature_index": 171,
+            "feature_name": "origin_encoded_GJT",
+            "importance": 1.9425519047746957e-05
+        },
+        {
+            "feature_index": 220,
+            "feature_name": "origin_encoded_MQT",
+            "importance": 8.952518462318082e-05
+        },
+        {
+            "feature_index": 309,
+            "feature_name": "origin_encoded_EAU",
+            "importance": 5.8507300985378725e-05
+        },
+        {
+            "feature_index": 340,
+            "feature_name": "origin_encoded_HGR",
+            "importance": 0.00019769514967279812
+        },
+        {
+            "feature_index": 368,
+            "feature_name": "dest_encoded_ORD",
+            "importance": 0.014826423423024926
+        },
+        {
+            "feature_index": 369,
+            "feature_name": "dest_encoded_DEN",
+            "importance": 0.0021902301403711657
+        },
+        {
+            "feature_index": 370,
+            "feature_name": "dest_encoded_ATL",
+            "importance": 0.0015610125641626414
+        },
+        {
+            "feature_index": 371,
+            "feature_name": "dest_encoded_DFW",
+            "importance": 0.00022858440120212932
+        },
+        {
+            "feature_index": 372,
+            "feature_name": "dest_encoded_PHX",
+            "importance": 5.494142574315989e-05
+        },
+        {
+            "feature_index": 373,
+            "feature_name": "dest_encoded_LAX",
+            "importance": 7.078953262709121e-05
+        },
+        {
+            "feature_index": 375,
+            "feature_name": "dest_encoded_LAS",
+            "importance": 0.0002846814843597085
+        },
+        {
+            "feature_index": 376,
+            "feature_name": "dest_encoded_SEA",
+            "importance": 0.00016361762454551078
+        },
+        {
+            "feature_index": 377,
+            "feature_name": "dest_encoded_MCO",
+            "importance": 0.00046719439817735024
+        },
+        {
+            "feature_index": 379,
+            "feature_name": "dest_encoded_BOS",
+            "importance": 0.006626293273424869
+        },
+        {
+            "feature_index": 380,
+            "feature_name": "dest_encoded_DCA",
+            "importance": 0.003103551650166618
+        },
+        {
+            "feature_index": 381,
+            "feature_name": "dest_encoded_LGA",
+            "importance": 0.000985101391853805
+        },
+        {
+            "feature_index": 382,
+            "feature_name": "dest_encoded_DTW",
+            "importance": 0.0018469666154506995
+        },
+        {
+            "feature_index": 383,
+            "feature_name": "dest_encoded_EWR",
+            "importance": 0.0011746441359147986
+        },
+        {
+            "feature_index": 384,
+            "feature_name": "dest_encoded_SLC",
+            "importance": 0.008470353823894694
+        },
+        {
+            "feature_index": 385,
+            "feature_name": "dest_encoded_IAH",
+            "importance": 4.341806488502426e-05
+        },
+        {
+            "feature_index": 386,
+            "feature_name": "dest_encoded_MSP",
+            "importance": 0.0024848698047440295
+        },
+        {
+            "feature_index": 389,
+            "feature_name": "dest_encoded_JFK",
+            "importance": 4.95974023986076e-05
+        },
+        {
+            "feature_index": 390,
+            "feature_name": "dest_encoded_SAN",
+            "importance": 0.00022740949598333248
+        },
+        {
+            "feature_index": 391,
+            "feature_name": "dest_encoded_PHL",
+            "importance": 0.0005013775076285463
+        },
+        {
+            "feature_index": 394,
+            "feature_name": "dest_encoded_AUS",
+            "importance": 3.1509836544466395e-05
+        },
+        {
+            "feature_index": 395,
+            "feature_name": "dest_encoded_TPA",
+            "importance": 0.0001002626015880169
+        },
+        {
+            "feature_index": 397,
+            "feature_name": "dest_encoded_DAL",
+            "importance": 0.0024910551243112937
+        },
+        {
+            "feature_index": 398,
+            "feature_name": "dest_encoded_STL",
+            "importance": 7.170825439788173e-05
+        },
+        {
+            "feature_index": 399,
+            "feature_name": "dest_encoded_PDX",
+            "importance": 0.00010752548244787313
+        },
+        {
+            "feature_index": 401,
+            "feature_name": "dest_encoded_IAD",
+            "importance": 7.233815555301529e-05
+        },
+        {
+            "feature_index": 402,
+            "feature_name": "dest_encoded_SMF",
+            "importance": 0.00011132145542413692
+        },
+        {
+            "feature_index": 403,
+            "feature_name": "dest_encoded_HOU",
+            "importance": 2.1885287821614342e-05
+        },
+        {
+            "feature_index": 404,
+            "feature_name": "dest_encoded_RDU",
+            "importance": 0.0001456339445111187
+        },
+        {
+            "feature_index": 406,
+            "feature_name": "dest_encoded_MCI",
+            "importance": 0.00040991833730927724
+        },
+        {
+            "feature_index": 407,
+            "feature_name": "dest_encoded_IND",
+            "importance": 4.63756858036582e-05
+        },
+        {
+            "feature_index": 408,
+            "feature_name": "dest_encoded_SJC",
+            "importance": 0.0002396565210686115
+        },
+        {
+            "feature_index": 416,
+            "feature_name": "dest_encoded_CVG",
+            "importance": 0.0016218829730806923
+        },
+        {
+            "feature_index": 420,
+            "feature_name": "dest_encoded_MKE",
+            "importance": 0.00012167658839184564
+        },
+        {
+            "feature_index": 423,
+            "feature_name": "dest_encoded_OGG",
+            "importance": 2.6655073739393197e-05
+        },
+        {
+            "feature_index": 425,
+            "feature_name": "dest_encoded_OMA",
+            "importance": 0.00011975288564659175
+        },
+        {
+            "feature_index": 432,
+            "feature_name": "dest_encoded_RNO",
+            "importance": 0.0003876609425345018
+        },
+        {
+            "feature_index": 436,
+            "feature_name": "dest_encoded_RIC",
+            "importance": 0.0001410360038795334
+        },
+        {
+            "feature_index": 438,
+            "feature_name": "dest_encoded_SAV",
+            "importance": 0.0001879872145845385
+        },
+        {
+            "feature_index": 442,
+            "feature_name": "dest_encoded_ANC",
+            "importance": 0.0004060406333518727
+        },
+        {
+            "feature_index": 443,
+            "feature_name": "dest_encoded_ELP",
+            "importance": 3.7516097090244784e-05
+        },
+        {
+            "feature_index": 448,
+            "feature_name": "dest_encoded_LIH",
+            "importance": 0.0007304243861232545
+        },
+        {
+            "feature_index": 449,
+            "feature_name": "dest_encoded_PVD",
+            "importance": 0.00038839754167804765
+        },
+        {
+            "feature_index": 463,
+            "feature_name": "dest_encoded_SFB",
+            "importance": 0.0037095901725965525
+        },
+        {
+            "feature_index": 465,
+            "feature_name": "dest_encoded_SYR",
+            "importance": 0.00023204540276664225
+        },
+        {
+            "feature_index": 467,
+            "feature_name": "dest_encoded_AVL",
+            "importance": 0.0002873233903962034
+        },
+        {
+            "feature_index": 470,
+            "feature_name": "dest_encoded_PIE",
+            "importance": 0.0002316421116641174
+        },
+        {
+            "feature_index": 473,
+            "feature_name": "dest_encoded_LEX",
+            "importance": 0.00031287712013131265
+        },
+        {
+            "feature_index": 475,
+            "feature_name": "dest_encoded_CID",
+            "importance": 0.0003484537257135556
+        },
+        {
+            "feature_index": 478,
+            "feature_name": "dest_encoded_ASE",
+            "importance": 5.549848299345953e-05
+        },
+        {
+            "feature_index": 480,
+            "feature_name": "dest_encoded_FSD",
+            "importance": 0.00028347665760038594
+        },
+        {
+            "feature_index": 482,
+            "feature_name": "dest_encoded_SBN",
+            "importance": 4.631891182853553e-05
+        },
+        {
+            "feature_index": 488,
+            "feature_name": "dest_encoded_ILM",
+            "importance": 0.0003728974405260298
+        },
+        {
+            "feature_index": 489,
+            "feature_name": "dest_encoded_BTV",
+            "importance": 7.240935661077169e-06
+        },
+        {
+            "feature_index": 496,
+            "feature_name": "dest_encoded_FWA",
+            "importance": 5.4905029333780824e-05
+        },
+        {
+            "feature_index": 526,
+            "feature_name": "dest_encoded_MFR",
+            "importance": 0.00023857473026008515
+        },
+        {
+            "feature_index": 528,
+            "feature_name": "dest_encoded_MLI",
+            "importance": 1.6467615974293795e-05
+        },
+        {
+            "feature_index": 529,
+            "feature_name": "dest_encoded_SAF",
+            "importance": 8.731598975648361e-05
+        },
+        {
+            "feature_index": 532,
+            "feature_name": "dest_encoded_BGR",
+            "importance": 0.003056419309506024
+        },
+        {
+            "feature_index": 539,
+            "feature_name": "dest_encoded_BFL",
+            "importance": 0.00011879991307489167
+        },
+        {
+            "feature_index": 542,
+            "feature_name": "dest_encoded_GPT",
+            "importance": 0.00023586561608712005
+        },
+        {
+            "feature_index": 555,
+            "feature_name": "dest_encoded_CMI",
+            "importance": 7.493734198571736e-05
+        },
+        {
+            "feature_index": 561,
+            "feature_name": "dest_encoded_DLH",
+            "importance": 3.956414943313772e-05
+        },
+        {
+            "feature_index": 577,
+            "feature_name": "dest_encoded_CHO",
+            "importance": 9.167482818539943e-05
+        },
+        {
+            "feature_index": 588,
+            "feature_name": "dest_encoded_SLN",
+            "importance": 0.0002497949832765436
+        },
+        {
+            "feature_index": 590,
+            "feature_name": "dest_encoded_TRI",
+            "importance": 0.0001710878501097695
+        },
+        {
+            "feature_index": 659,
+            "feature_name": "dest_encoded_PSE",
+            "importance": 4.499872239215503e-05
+        },
+        {
+            "feature_index": 721,
+            "feature_name": "weekday_name_encoded_Thursday",
+            "importance": 0.00019834018595505515
+        },
+        {
+            "feature_index": 722,
+            "feature_name": "weekday_name_encoded_Friday",
+            "importance": 0.00016621463801753746
+        },
+        {
+            "feature_index": 723,
+            "feature_name": "weekday_name_encoded_Monday",
+            "importance": 0.0001192392098294592
+        },
+        {
+            "feature_index": 724,
+            "feature_name": "weekday_name_encoded_Sunday",
+            "importance": 0.015610596514156605
+        },
+        {
+            "feature_index": 725,
+            "feature_name": "weekday_name_encoded_Wednesday",
+            "importance": 0.00924105323181945
+        },
+        {
+            "feature_index": 726,
+            "feature_name": "weekday_name_encoded_Tuesday",
+            "importance": 0.007356769896469347
+        },
+        {
+            "feature_index": 727,
+            "feature_name": "weekday_name_encoded_Saturday",
+            "importance": 5.0665002345133314e-05
+        },
+        {
+            "feature_index": 729,
+            "feature_name": "sched_arr_hour_category_encoded_16",
+            "importance": 0.003116696505157338
+        },
+        {
+            "feature_index": 730,
+            "feature_name": "sched_arr_hour_category_encoded_17",
+            "importance": 0.01504449251220083
+        },
+        {
+            "feature_index": 731,
+            "feature_name": "sched_arr_hour_category_encoded_12",
+            "importance": 0.009837041674332803
+        },
+        {
+            "feature_index": 732,
+            "feature_name": "sched_arr_hour_category_encoded_9",
+            "importance": 0.013559050890177263
+        },
+        {
+            "feature_index": 733,
+            "feature_name": "sched_arr_hour_category_encoded_21",
+            "importance": 0.08537835041516978
+        },
+        {
+            "feature_index": 734,
+            "feature_name": "sched_arr_hour_category_encoded_19",
+            "importance": 0.05135292190916225
+        },
+        {
+            "feature_index": 735,
+            "feature_name": "sched_arr_hour_category_encoded_11",
+            "importance": 0.011805140003562068
+        },
+        {
+            "feature_index": 737,
+            "feature_name": "sched_arr_hour_category_encoded_18",
+            "importance": 0.02754896790582867
+        },
+        {
+            "feature_index": 738,
+            "feature_name": "sched_arr_hour_category_encoded_10",
+            "importance": 0.012755251081107102
+        },
+        {
+            "feature_index": 739,
+            "feature_name": "sched_arr_hour_category_encoded_13",
+            "importance": 0.0025168776432517616
+        },
+        {
+            "feature_index": 740,
+            "feature_name": "sched_arr_hour_category_encoded_15",
+            "importance": 9.882421419856286e-05
+        },
+        {
+            "feature_index": 741,
+            "feature_name": "sched_arr_hour_category_encoded_20",
+            "importance": 0.0456353583416259
+        },
+        {
+            "feature_index": 742,
+            "feature_name": "sched_arr_hour_category_encoded_22",
+            "importance": 0.06500760654563442
+        },
+        {
+            "feature_index": 743,
+            "feature_name": "sched_arr_hour_category_encoded_8",
+            "importance": 0.018277680446149178
+        },
+        {
+            "feature_index": 744,
+            "feature_name": "sched_arr_hour_category_encoded_23",
+            "importance": 0.059687099611756354
+        },
+        {
+            "feature_index": 745,
+            "feature_name": "sched_arr_hour_category_encoded_7",
+            "importance": 0.007699631888136143
+        },
+        {
+            "feature_index": 746,
+            "feature_name": "sched_arr_hour_category_encoded_6",
+            "importance": 0.02697171203604772
+        },
+        {
+            "feature_index": 747,
+            "feature_name": "sched_arr_hour_category_encoded_0",
+            "importance": 0.006593363101202335
+        },
+        {
+            "feature_index": 748,
+            "feature_name": "sched_arr_hour_category_encoded_5",
+            "importance": 0.00048203371705357015
+        },
+        {
+            "feature_index": 754,
+            "feature_name": "distance",
+            "importance": 0.006876925954824244
+        },
+        {
+            "feature_index": 755,
+            "feature_name": "sched_elapsed_time",
+            "importance": 0.002862079129501961
+        },
+        {
+            "feature_index": 756,
+            "feature_name": "dep_time_sin",
+            "importance": 0.13232116286501017
+        },
+        {
+            "feature_index": 757,
+            "feature_name": "dep_time_cos",
+            "importance": 0.05255397131403633
+        },
+        {
+            "feature_index": 758,
+            "feature_name": "month_sin",
+            "importance": 0.03877832402897901
+        },
+        {
+            "feature_index": 759,
+            "feature_name": "month_cos",
+            "importance": 0.10214955816562689
+        }
+    ],
+    "grouped_feature_importance": [
+        {
+            "feature": "airline_code",
+            "importance": 0.04375698882456656,
+            "importance_percentage": 4.375698882456656
+        },
+        {
+            "feature": "origin",
+            "importance": 0.06084296097841475,
+            "importance_percentage": 6.084296097841475
+        },
+        {
+            "feature": "dest",
+            "importance": 0.06374704961869347,
+            "importance_percentage": 6.374704961869347
+        },
+        {
+            "feature": "weekday_name",
+            "importance": 0.03274287867859259,
+            "importance_percentage": 3.274287867859259
+        },
+        {
+            "feature": "sched_arr_hour_category",
+            "importance": 0.463368100441754,
+            "importance_percentage": 46.3368100441754
+        },
+        {
+            "feature": "distance",
+            "importance": 0.006876925954824244,
+            "importance_percentage": 0.6876925954824243
+        },
+        {
+            "feature": "sched_elapsed_time",
+            "importance": 0.002862079129501961,
+            "importance_percentage": 0.2862079129501961
+        },
+        {
+            "feature": "dep_time_sin",
+            "importance": 0.13232116286501017,
+            "importance_percentage": 13.232116286501016
+        },
+        {
+            "feature": "dep_time_cos",
+            "importance": 0.05255397131403633,
+            "importance_percentage": 5.255397131403633
+        },
+        {
+            "feature": "month_sin",
+            "importance": 0.03877832402897901,
+            "importance_percentage": 3.877832402897901
+        },
+        {
+            "feature": "month_cos",
+            "importance": 0.10214955816562689,
+            "importance_percentage": 10.21495581656269
+        }
+    ]
+}

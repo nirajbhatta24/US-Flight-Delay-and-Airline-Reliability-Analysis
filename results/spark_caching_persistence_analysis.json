@@ -1,0 +1,260 @@
+{
+    "spark_version": "4.3.0",
+    "spark_master": "local[4]",
+    "dataset_records": 500000,
+    "shuffle_partitions": 4,
+    "adaptive_query_execution": false,
+    "repetitions": 3,
+    "queries_per_repetition": 3,
+    "query": "SELECT\n        route_id,\n        origin,\n        dest,\n\n        COUNT(*) AS eligible_flights,\n\n        SUM(arrival_delayed_flag)\n            AS delayed_flights,\n\n        ROUND(\n            AVG(arrival_delayed_flag) * 100,\n            4\n        ) AS delay_rate_pct,\n\n        ROUND(\n            AVG(arr_delay),\n            4\n        ) AS mean_arrival_delay\n\n    FROM caching_benchmark_data\n\n    WHERE arrival_eligible_flag = 1\n\n    GROUP BY\n        route_id,\n        origin,\n        dest\n\n    HAVING COUNT(*) >= 50\n\n    ORDER BY\n        delay_rate_pct DESC,\n        route_id ASC",
+    "individual_experiments": [
+        {
+            "storage_strategy": "MEMORY_ONLY",
+            "repetition": 1,
+            "storage_level": "Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.9205663000466302,
+            "query_times_seconds": [
+                0.6148268000688404,
+                0.653550099930726,
+                0.6501173001015559
+            ],
+            "mean_query_seconds": 0.6394980667003741,
+            "median_query_seconds": 0.6501173001015559,
+            "total_query_seconds": 1.9184942001011223,
+            "total_workload_seconds": 3.8390605001477525,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#1636 DESC NULLS LAST, route_id#1427 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#1636 DESC NULLS LAST, route_id#1427 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=529]\n   +- *(2) Filter (eligible_flights#1634L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#1427, origin#1375, dest#1378], functions=[count(1), sum(arrival_delayed_flag#1431), avg(arrival_delayed_flag#1431), avg(arr_delay#1392)], output=[route_id#1427, origin#1375, dest#1378, eligible_flights#1634L, delayed_flights#1635L, delay_rate_pct#1636, mean_arrival_delay#1637])\n         +- Exchange hashpartitioning(route_id#1427, origin#1375, dest#1378, 4), ENSURE_REQUIREMENTS, [plan_id=524]\n            +- *(1) HashAggregate(keys=[route_id#1427, origin#1375, dest#1378], functions=[partial_count(1), partial_sum(arrival_delayed_flag#1431), partial_avg(arrival_delayed_flag#1431), partial_avg(arr_delay#1392)], output=[route_id#1427, origin#1375, dest#1378, count#1739L, sum#1740L, sum#1741, count#1742L, sum#1743, count#1744L])\n               +- *(1) Project [route_id#1427, origin#1375, dest#1378, arrival_delayed_flag#1431, arr_delay#1392]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#1430) AND (arrival_eligible_flag#1430 = 1))\n                     +- InMemoryTableScan [arr_delay#1392, arrival_delayed_flag#1431, arrival_eligible_flag#1430, dest#1378, origin#1375, route_id#1427], [isnotnull(arrival_eligible_flag#1430), (arrival_eligible_flag#1430 = 1)]\n                           +- InMemoryRelation [route_id#1427, origin#1375, dest#1378, arrival_eligible_flag#1430, arrival_delayed_flag#1431, arr_delay#1392], StorageLevel(memory, 1 replicas)\n                                 +- *(1) Project [route_id#1427, origin#1375, dest#1378, arrival_eligible_flag#1430, arrival_delayed_flag#1431, arr_delay#1392]\n                                    +- FileScan csv [origin#1375,dest#1378,arr_delay#1392,route_id#1427,arrival_eligible_flag#1430,arrival_delayed_flag#1431] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "NO_CACHE",
+            "repetition": 1,
+            "storage_level": "Serialized 1x Replicated",
+            "uses_cached_scan": false,
+            "cache_creation_seconds": 0.0,
+            "query_times_seconds": [
+                1.542838599998504,
+                1.3950749998912215,
+                1.3392726000165567
+            ],
+            "mean_query_seconds": 1.425728733302094,
+            "median_query_seconds": 1.3950749998912215,
+            "total_query_seconds": 4.277186199906282,
+            "total_workload_seconds": 4.277186199906282,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#2421 DESC NULLS LAST, route_id#2408 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#2421 DESC NULLS LAST, route_id#2408 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=784]\n   +- *(2) Filter (eligible_flights#2419L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#2408, origin#2356, dest#2359], functions=[count(1), sum(arrival_delayed_flag#2412), avg(arrival_delayed_flag#2412), avg(arr_delay#2373)], output=[route_id#2408, origin#2356, dest#2359, eligible_flights#2419L, delayed_flights#2420L, delay_rate_pct#2421, mean_arrival_delay#2422])\n         +- Exchange hashpartitioning(route_id#2408, origin#2356, dest#2359, 4), ENSURE_REQUIREMENTS, [plan_id=779]\n            +- *(1) HashAggregate(keys=[route_id#2408, origin#2356, dest#2359], functions=[partial_count(1), partial_sum(arrival_delayed_flag#2412), partial_avg(arrival_delayed_flag#2412), partial_avg(arr_delay#2373)], output=[route_id#2408, origin#2356, dest#2359, count#2434L, sum#2435L, sum#2436, count#2437L, sum#2438, count#2439L])\n               +- *(1) Project [route_id#2408, origin#2356, dest#2359, arrival_delayed_flag#2412, arr_delay#2373]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#2411) AND (arrival_eligible_flag#2411 = 1))\n                     +- FileScan csv [origin#2356,dest#2359,arr_delay#2373,route_id#2408,arrival_eligible_flag#2411,arrival_delayed_flag#2412] Batched: false, DataFilters: [isnotnull(arrival_eligible_flag#2411), (arrival_eligible_flag#2411 = 1)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "MEMORY_AND_DISK",
+            "repetition": 1,
+            "storage_level": "Disk Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.3999561000382528,
+            "query_times_seconds": [
+                0.5344245000742376,
+                0.4929894000524655,
+                0.49718000006396323
+            ],
+            "mean_query_seconds": 0.5081979667302221,
+            "median_query_seconds": 0.49718000006396323,
+            "total_query_seconds": 1.5245939001906663,
+            "total_workload_seconds": 2.924550000228919,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#2850 DESC NULLS LAST, route_id#2641 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#2850 DESC NULLS LAST, route_id#2641 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1072]\n   +- *(2) Filter (eligible_flights#2848L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#2641, origin#2589, dest#2592], functions=[count(1), sum(arrival_delayed_flag#2645), avg(arrival_delayed_flag#2645), avg(arr_delay#2606)], output=[route_id#2641, origin#2589, dest#2592, eligible_flights#2848L, delayed_flights#2849L, delay_rate_pct#2850, mean_arrival_delay#2851])\n         +- Exchange hashpartitioning(route_id#2641, origin#2589, dest#2592, 4), ENSURE_REQUIREMENTS, [plan_id=1067]\n            +- *(1) HashAggregate(keys=[route_id#2641, origin#2589, dest#2592], functions=[partial_count(1), partial_sum(arrival_delayed_flag#2645), partial_avg(arrival_delayed_flag#2645), partial_avg(arr_delay#2606)], output=[route_id#2641, origin#2589, dest#2592, count#2953L, sum#2954L, sum#2955, count#2956L, sum#2957, count#2958L])\n               +- *(1) Project [route_id#2641, origin#2589, dest#2592, arrival_delayed_flag#2645, arr_delay#2606]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#2644) AND (arrival_eligible_flag#2644 = 1))\n                     +- InMemoryTableScan [arr_delay#2606, arrival_delayed_flag#2645, arrival_eligible_flag#2644, dest#2592, origin#2589, route_id#2641], [isnotnull(arrival_eligible_flag#2644), (arrival_eligible_flag#2644 = 1)]\n                           +- InMemoryRelation [route_id#2641, origin#2589, dest#2592, arrival_eligible_flag#2644, arrival_delayed_flag#2645, arr_delay#2606], StorageLevel(disk, memory, 1 replicas)\n                                 +- *(1) Project [route_id#2641, origin#2589, dest#2592, arrival_eligible_flag#2644, arrival_delayed_flag#2645, arr_delay#2606]\n                                    +- FileScan csv [origin#2589,dest#2592,arr_delay#2606,route_id#2641,arrival_eligible_flag#2644,arrival_delayed_flag#2645] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "MEMORY_AND_DISK",
+            "repetition": 2,
+            "storage_level": "Disk Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.3033052999526262,
+            "query_times_seconds": [
+                0.3973408000310883,
+                0.42467469989787787,
+                0.4609006999526173
+            ],
+            "mean_query_seconds": 0.42763873329386115,
+            "median_query_seconds": 0.42467469989787787,
+            "total_query_seconds": 1.2829161998815835,
+            "total_workload_seconds": 2.5862214998342097,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#3831 DESC NULLS LAST, route_id#3622 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#3831 DESC NULLS LAST, route_id#3622 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1360]\n   +- *(2) Filter (eligible_flights#3829L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#3622, origin#3570, dest#3573], functions=[count(1), sum(arrival_delayed_flag#3626), avg(arrival_delayed_flag#3626), avg(arr_delay#3587)], output=[route_id#3622, origin#3570, dest#3573, eligible_flights#3829L, delayed_flights#3830L, delay_rate_pct#3831, mean_arrival_delay#3832])\n         +- Exchange hashpartitioning(route_id#3622, origin#3570, dest#3573, 4), ENSURE_REQUIREMENTS, [plan_id=1355]\n            +- *(1) HashAggregate(keys=[route_id#3622, origin#3570, dest#3573], functions=[partial_count(1), partial_sum(arrival_delayed_flag#3626), partial_avg(arrival_delayed_flag#3626), partial_avg(arr_delay#3587)], output=[route_id#3622, origin#3570, dest#3573, count#3934L, sum#3935L, sum#3936, count#3937L, sum#3938, count#3939L])\n               +- *(1) Project [route_id#3622, origin#3570, dest#3573, arrival_delayed_flag#3626, arr_delay#3587]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#3625) AND (arrival_eligible_flag#3625 = 1))\n                     +- InMemoryTableScan [arr_delay#3587, arrival_delayed_flag#3626, arrival_eligible_flag#3625, dest#3573, origin#3570, route_id#3622], [isnotnull(arrival_eligible_flag#3625), (arrival_eligible_flag#3625 = 1)]\n                           +- InMemoryRelation [route_id#3622, origin#3570, dest#3573, arrival_eligible_flag#3625, arrival_delayed_flag#3626, arr_delay#3587], StorageLevel(disk, memory, 1 replicas)\n                                 +- *(1) Project [route_id#3622, origin#3570, dest#3573, arrival_eligible_flag#3625, arrival_delayed_flag#3626, arr_delay#3587]\n                                    +- FileScan csv [origin#3570,dest#3573,arr_delay#3587,route_id#3622,arrival_eligible_flag#3625,arrival_delayed_flag#3626] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "MEMORY_ONLY",
+            "repetition": 2,
+            "storage_level": "Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.4021347999805585,
+            "query_times_seconds": [
+                0.42338019993621856,
+                0.4414513000519946,
+                0.3936498999828473
+            ],
+            "mean_query_seconds": 0.41949379999035347,
+            "median_query_seconds": 0.42338019993621856,
+            "total_query_seconds": 1.2584813999710605,
+            "total_workload_seconds": 2.660616199951619,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#4812 DESC NULLS LAST, route_id#4603 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#4812 DESC NULLS LAST, route_id#4603 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1648]\n   +- *(2) Filter (eligible_flights#4810L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#4603, origin#4551, dest#4554], functions=[count(1), sum(arrival_delayed_flag#4607), avg(arrival_delayed_flag#4607), avg(arr_delay#4568)], output=[route_id#4603, origin#4551, dest#4554, eligible_flights#4810L, delayed_flights#4811L, delay_rate_pct#4812, mean_arrival_delay#4813])\n         +- Exchange hashpartitioning(route_id#4603, origin#4551, dest#4554, 4), ENSURE_REQUIREMENTS, [plan_id=1643]\n            +- *(1) HashAggregate(keys=[route_id#4603, origin#4551, dest#4554], functions=[partial_count(1), partial_sum(arrival_delayed_flag#4607), partial_avg(arrival_delayed_flag#4607), partial_avg(arr_delay#4568)], output=[route_id#4603, origin#4551, dest#4554, count#4915L, sum#4916L, sum#4917, count#4918L, sum#4919, count#4920L])\n               +- *(1) Project [route_id#4603, origin#4551, dest#4554, arrival_delayed_flag#4607, arr_delay#4568]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#4606) AND (arrival_eligible_flag#4606 = 1))\n                     +- InMemoryTableScan [arr_delay#4568, arrival_delayed_flag#4607, arrival_eligible_flag#4606, dest#4554, origin#4551, route_id#4603], [isnotnull(arrival_eligible_flag#4606), (arrival_eligible_flag#4606 = 1)]\n                           +- InMemoryRelation [route_id#4603, origin#4551, dest#4554, arrival_eligible_flag#4606, arrival_delayed_flag#4607, arr_delay#4568], StorageLevel(memory, 1 replicas)\n                                 +- *(1) Project [route_id#4603, origin#4551, dest#4554, arrival_eligible_flag#4606, arrival_delayed_flag#4607, arr_delay#4568]\n                                    +- FileScan csv [origin#4551,dest#4554,arr_delay#4568,route_id#4603,arrival_eligible_flag#4606,arrival_delayed_flag#4607] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "NO_CACHE",
+            "repetition": 2,
+            "storage_level": "Serialized 1x Replicated",
+            "uses_cached_scan": false,
+            "cache_creation_seconds": 0.0,
+            "query_times_seconds": [
+                1.342013500048779,
+                1.2804374999832362,
+                1.1177665999857709
+            ],
+            "mean_query_seconds": 1.2467392000059287,
+            "median_query_seconds": 1.2804374999832362,
+            "total_query_seconds": 3.740217600017786,
+            "total_workload_seconds": 3.740217600017786,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#5597 DESC NULLS LAST, route_id#5584 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#5597 DESC NULLS LAST, route_id#5584 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=1903]\n   +- *(2) Filter (eligible_flights#5595L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#5584, origin#5532, dest#5535], functions=[count(1), sum(arrival_delayed_flag#5588), avg(arrival_delayed_flag#5588), avg(arr_delay#5549)], output=[route_id#5584, origin#5532, dest#5535, eligible_flights#5595L, delayed_flights#5596L, delay_rate_pct#5597, mean_arrival_delay#5598])\n         +- Exchange hashpartitioning(route_id#5584, origin#5532, dest#5535, 4), ENSURE_REQUIREMENTS, [plan_id=1898]\n            +- *(1) HashAggregate(keys=[route_id#5584, origin#5532, dest#5535], functions=[partial_count(1), partial_sum(arrival_delayed_flag#5588), partial_avg(arrival_delayed_flag#5588), partial_avg(arr_delay#5549)], output=[route_id#5584, origin#5532, dest#5535, count#5610L, sum#5611L, sum#5612, count#5613L, sum#5614, count#5615L])\n               +- *(1) Project [route_id#5584, origin#5532, dest#5535, arrival_delayed_flag#5588, arr_delay#5549]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#5587) AND (arrival_eligible_flag#5587 = 1))\n                     +- FileScan csv [origin#5532,dest#5535,arr_delay#5549,route_id#5584,arrival_eligible_flag#5587,arrival_delayed_flag#5588] Batched: false, DataFilters: [isnotnull(arrival_eligible_flag#5587), (arrival_eligible_flag#5587 = 1)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "MEMORY_ONLY",
+            "repetition": 3,
+            "storage_level": "Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.3320165999466553,
+            "query_times_seconds": [
+                0.42062920005992055,
+                0.39437820005696267,
+                0.4252427000319585
+            ],
+            "mean_query_seconds": 0.4134167000496139,
+            "median_query_seconds": 0.42062920005992055,
+            "total_query_seconds": 1.2402501001488417,
+            "total_workload_seconds": 2.572266700095497,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#6026 DESC NULLS LAST, route_id#5817 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#6026 DESC NULLS LAST, route_id#5817 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=2191]\n   +- *(2) Filter (eligible_flights#6024L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#5817, origin#5765, dest#5768], functions=[count(1), sum(arrival_delayed_flag#5821), avg(arrival_delayed_flag#5821), avg(arr_delay#5782)], output=[route_id#5817, origin#5765, dest#5768, eligible_flights#6024L, delayed_flights#6025L, delay_rate_pct#6026, mean_arrival_delay#6027])\n         +- Exchange hashpartitioning(route_id#5817, origin#5765, dest#5768, 4), ENSURE_REQUIREMENTS, [plan_id=2186]\n            +- *(1) HashAggregate(keys=[route_id#5817, origin#5765, dest#5768], functions=[partial_count(1), partial_sum(arrival_delayed_flag#5821), partial_avg(arrival_delayed_flag#5821), partial_avg(arr_delay#5782)], output=[route_id#5817, origin#5765, dest#5768, count#6129L, sum#6130L, sum#6131, count#6132L, sum#6133, count#6134L])\n               +- *(1) Project [route_id#5817, origin#5765, dest#5768, arrival_delayed_flag#5821, arr_delay#5782]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#5820) AND (arrival_eligible_flag#5820 = 1))\n                     +- InMemoryTableScan [arr_delay#5782, arrival_delayed_flag#5821, arrival_eligible_flag#5820, dest#5768, origin#5765, route_id#5817], [isnotnull(arrival_eligible_flag#5820), (arrival_eligible_flag#5820 = 1)]\n                           +- InMemoryRelation [route_id#5817, origin#5765, dest#5768, arrival_eligible_flag#5820, arrival_delayed_flag#5821, arr_delay#5782], StorageLevel(memory, 1 replicas)\n                                 +- *(1) Project [route_id#5817, origin#5765, dest#5768, arrival_eligible_flag#5820, arrival_delayed_flag#5821, arr_delay#5782]\n                                    +- FileScan csv [origin#5765,dest#5768,arr_delay#5782,route_id#5817,arrival_eligible_flag#5820,arrival_delayed_flag#5821] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "MEMORY_AND_DISK",
+            "repetition": 3,
+            "storage_level": "Disk Memory Serialized 1x Replicated",
+            "uses_cached_scan": true,
+            "cache_creation_seconds": 1.3827721999259666,
+            "query_times_seconds": [
+                0.415658799931407,
+                0.3955147999804467,
+                0.3882891000248492
+            ],
+            "mean_query_seconds": 0.39982089997890097,
+            "median_query_seconds": 0.3955147999804467,
+            "total_query_seconds": 1.1994626999367028,
+            "total_workload_seconds": 2.5822348998626694,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#7007 DESC NULLS LAST, route_id#6798 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#7007 DESC NULLS LAST, route_id#6798 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=2479]\n   +- *(2) Filter (eligible_flights#7005L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#6798, origin#6746, dest#6749], functions=[count(1), sum(arrival_delayed_flag#6802), avg(arrival_delayed_flag#6802), avg(arr_delay#6763)], output=[route_id#6798, origin#6746, dest#6749, eligible_flights#7005L, delayed_flights#7006L, delay_rate_pct#7007, mean_arrival_delay#7008])\n         +- Exchange hashpartitioning(route_id#6798, origin#6746, dest#6749, 4), ENSURE_REQUIREMENTS, [plan_id=2474]\n            +- *(1) HashAggregate(keys=[route_id#6798, origin#6746, dest#6749], functions=[partial_count(1), partial_sum(arrival_delayed_flag#6802), partial_avg(arrival_delayed_flag#6802), partial_avg(arr_delay#6763)], output=[route_id#6798, origin#6746, dest#6749, count#7110L, sum#7111L, sum#7112, count#7113L, sum#7114, count#7115L])\n               +- *(1) Project [route_id#6798, origin#6746, dest#6749, arrival_delayed_flag#6802, arr_delay#6763]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#6801) AND (arrival_eligible_flag#6801 = 1))\n                     +- InMemoryTableScan [arr_delay#6763, arrival_delayed_flag#6802, arrival_eligible_flag#6801, dest#6749, origin#6746, route_id#6798], [isnotnull(arrival_eligible_flag#6801), (arrival_eligible_flag#6801 = 1)]\n                           +- InMemoryRelation [route_id#6798, origin#6746, dest#6749, arrival_eligible_flag#6801, arrival_delayed_flag#6802, arr_delay#6763], StorageLevel(disk, memory, 1 replicas)\n                                 +- *(1) Project [route_id#6798, origin#6746, dest#6749, arrival_eligible_flag#6801, arrival_delayed_flag#6802, arr_delay#6763]\n                                    +- FileScan csv [origin#6746,dest#6749,arr_delay#6763,route_id#6798,arrival_eligible_flag#6801,arrival_delayed_flag#6802] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        },
+        {
+            "storage_strategy": "NO_CACHE",
+            "repetition": 3,
+            "storage_level": "Serialized 1x Replicated",
+            "uses_cached_scan": false,
+            "cache_creation_seconds": 0.0,
+            "query_times_seconds": [
+                1.3813189000356942,
+                1.1816286999965087,
+                1.204658400034532
+            ],
+            "mean_query_seconds": 1.2558686666889116,
+            "median_query_seconds": 1.204658400034532,
+            "total_query_seconds": 3.767606000066735,
+            "total_workload_seconds": 3.767606000066735,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "execution_plan": "*(3) Sort [delay_rate_pct#7792 DESC NULLS LAST, route_id#7779 ASC NULLS FIRST], true, 0\n+- Exchange rangepartitioning(delay_rate_pct#7792 DESC NULLS LAST, route_id#7779 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=2734]\n   +- *(2) Filter (eligible_flights#7790L >= 50)\n      +- *(2) HashAggregate(keys=[route_id#7779, origin#7727, dest#7730], functions=[count(1), sum(arrival_delayed_flag#7783), avg(arrival_delayed_flag#7783), avg(arr_delay#7744)], output=[route_id#7779, origin#7727, dest#7730, eligible_flights#7790L, delayed_flights#7791L, delay_rate_pct#7792, mean_arrival_delay#7793])\n         +- Exchange hashpartitioning(route_id#7779, origin#7727, dest#7730, 4), ENSURE_REQUIREMENTS, [plan_id=2729]\n            +- *(1) HashAggregate(keys=[route_id#7779, origin#7727, dest#7730], functions=[partial_count(1), partial_sum(arrival_delayed_flag#7783), partial_avg(arrival_delayed_flag#7783), partial_avg(arr_delay#7744)], output=[route_id#7779, origin#7727, dest#7730, count#7805L, sum#7806L, sum#7807, count#7808L, sum#7809, count#7810L])\n               +- *(1) Project [route_id#7779, origin#7727, dest#7730, arrival_delayed_flag#7783, arr_delay#7744]\n                  +- *(1) Filter (isnotnull(arrival_eligible_flag#7782) AND (arrival_eligible_flag#7782 = 1))\n                     +- FileScan csv [origin#7727,dest#7730,arr_delay#7744,route_id#7779,arrival_eligible_flag#7782,arrival_delayed_flag#7783] Batched: false, DataFilters: [isnotnull(arrival_eligible_flag#7782), (arrival_eligible_flag#7782 = 1)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...\n"
+        }
+    ],
+    "performance_summary": [
+        {
+            "storage_strategy": "NO_CACHE",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 0.0,
+            "mean_query_seconds": 1.3094455333323114,
+            "median_query_seconds": 1.3392726000165567,
+            "minimum_query_seconds": 1.1177665999857709,
+            "maximum_query_seconds": 1.542838599998504,
+            "standard_deviation": 0.12933512766826494,
+            "median_total_workload_seconds": 3.767606000066735,
+            "query_speedup": 1.0,
+            "query_time_reduction_pct": 0.0,
+            "total_workload_speedup": 1.0,
+            "break_even_queries": null
+        },
+        {
+            "storage_strategy": "MEMORY_ONLY",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 1.4021347999805585,
+            "mean_query_seconds": 0.49080285558011383,
+            "median_query_seconds": 0.4252427000319585,
+            "minimum_query_seconds": 0.3936498999828473,
+            "maximum_query_seconds": 0.653550099930726,
+            "standard_deviation": 0.11302100137207047,
+            "median_total_workload_seconds": 2.660616199951619,
+            "query_speedup": 3.1494311364214025,
+            "query_time_reduction_pct": 68.24823415138177,
+            "total_workload_speedup": 1.416065195775041,
+            "break_even_queries": 2
+        },
+        {
+            "storage_strategy": "MEMORY_AND_DISK",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 1.3827721999259666,
+            "mean_query_seconds": 0.44521920000099474,
+            "median_query_seconds": 0.42467469989787787,
+            "minimum_query_seconds": 0.3882891000248492,
+            "maximum_query_seconds": 0.5344245000742376,
+            "standard_deviation": 0.053015575946092644,
+            "median_total_workload_seconds": 2.5862214998342097,
+            "query_speedup": 3.1536434836796574,
+            "query_time_reduction_pct": 68.29064524334868,
+            "total_workload_speedup": 1.4567994273917597,
+            "break_even_queries": 2
+        }
+    ],
+    "best_query_strategy": {
+        "storage_strategy": "MEMORY_AND_DISK",
+        "measured_queries": 9,
+        "median_cache_creation_seconds": 1.3827721999259666,
+        "mean_query_seconds": 0.44521920000099474,
+        "median_query_seconds": 0.42467469989787787,
+        "minimum_query_seconds": 0.3882891000248492,
+        "maximum_query_seconds": 0.5344245000742376,
+        "standard_deviation": 0.053015575946092644,
+        "median_total_workload_seconds": 2.5862214998342097,
+        "query_speedup": 3.1536434836796574,
+        "query_time_reduction_pct": 68.29064524334868,
+        "total_workload_speedup": 1.4567994273917597,
+        "break_even_queries": 2
+    },
+    "best_workload_strategy": {
+        "storage_strategy": "MEMORY_AND_DISK",
+        "measured_queries": 9,
+        "median_cache_creation_seconds": 1.3827721999259666,
+        "mean_query_seconds": 0.44521920000099474,
+        "median_query_seconds": 0.42467469989787787,
+        "minimum_query_seconds": 0.3882891000248492,
+        "maximum_query_seconds": 0.5344245000742376,
+        "standard_deviation": 0.053015575946092644,
+        "median_total_workload_seconds": 2.5862214998342097,
+        "query_speedup": 3.1536434836796574,
+        "query_time_reduction_pct": 68.29064524334868,
+        "total_workload_speedup": 1.4567994273917597,
+        "break_even_queries": 2
+    }
+}

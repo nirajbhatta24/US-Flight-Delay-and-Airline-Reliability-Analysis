@@ -1,0 +1,37 @@
+== Parsed Logical Plan ==
+'Sort ['delay_rate_pct DESC NULLS LAST, 'route_id ASC NULLS FIRST], true
++- 'UnresolvedHaving ('COUNT(1) >= 50)
+   +- 'Aggregate ['route_id, 'origin, 'dest], ['route_id, 'origin, 'dest, 'COUNT(1) AS eligible_flights#70, 'SUM('arrival_delayed_flag) AS delayed_flights#71, 'ROUND(('AVG('arrival_delayed_flag) * 100), 4) AS delay_rate_pct#72, 'ROUND('AVG('arr_delay), 4) AS mean_arrival_delay#73]
+      +- 'Filter ('arrival_eligible_flag = 1)
+         +- 'UnresolvedRelation [flights_analytical], [], false
+
+== Analyzed Logical Plan ==
+route_id: string, origin: string, dest: string, eligible_flights: bigint, delayed_flights: bigint, delay_rate_pct: double, mean_arrival_delay: double
+Sort [delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST], true
++- Filter (eligible_flights#70L >= cast(50 as bigint))
+   +- Aggregate [route_id#60, origin#8, dest#11], [route_id#60, origin#8, dest#11, count(1) AS eligible_flights#70L, sum(arrival_delayed_flag#64) AS delayed_flights#71L, round((avg(arrival_delayed_flag#64) * cast(100 as double)), 4) AS delay_rate_pct#72, round(avg(arr_delay#25), 4) AS mean_arrival_delay#73]
+      +- Filter (arrival_eligible_flag#63 = 1)
+         +- SubqueryAlias flights_analytical
+            +- View (`flights_analytical`, [flight_date#0, year#1, month#2, day_of_week#3, airline_code#4, airline#5, tail_number#6, flight_number#7, origin#8, origin_city#9, origin_state#10, dest#11, dest_city#12, dest_state#13, sched_dep_time#14, dep_time#15, dep_delay#16, dep_del15#17, dep_time_block#18, taxi_out#19, wheels_off#20, wheels_on#21, taxi_in#22, sched_arr_time#23, arr_time#24, ... 45 more fields])
+               +- Relation [flight_date#0,year#1,month#2,day_of_week#3,airline_code#4,airline#5,tail_number#6,flight_number#7,origin#8,origin_city#9,origin_state#10,dest#11,dest_city#12,dest_state#13,sched_dep_time#14,dep_time#15,dep_delay#16,dep_del15#17,dep_time_block#18,taxi_out#19,wheels_off#20,wheels_on#21,taxi_in#22,sched_arr_time#23,arr_time#24,... 45 more fields] csv
+
+== Optimized Logical Plan ==
+Sort [delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST], true
++- Filter (eligible_flights#70L >= 50)
+   +- Aggregate [route_id#60, origin#8, dest#11], [route_id#60, origin#8, dest#11, count(1) AS eligible_flights#70L, sum(arrival_delayed_flag#64) AS delayed_flights#71L, round((avg(arrival_delayed_flag#64) * 100.0), 4) AS delay_rate_pct#72, round(avg(arr_delay#25), 4) AS mean_arrival_delay#73]
+      +- Project [origin#8, dest#11, arr_delay#25, route_id#60, arrival_delayed_flag#64]
+         +- Filter (isnotnull(arrival_eligible_flag#63) AND (arrival_eligible_flag#63 = 1))
+            +- Relation [flight_date#0,year#1,month#2,day_of_week#3,airline_code#4,airline#5,tail_number#6,flight_number#7,origin#8,origin_city#9,origin_state#10,dest#11,dest_city#12,dest_state#13,sched_dep_time#14,dep_time#15,dep_delay#16,dep_del15#17,dep_time_block#18,taxi_out#19,wheels_off#20,wheels_on#21,taxi_in#22,sched_arr_time#23,arr_time#24,... 45 more fields] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=30]
+      +- Filter (eligible_flights#70L >= 50)
+         +- HashAggregate(keys=[route_id#60, origin#8, dest#11], functions=[count(1), sum(arrival_delayed_flag#64), avg(arrival_delayed_flag#64), avg(arr_delay#25)], output=[route_id#60, origin#8, dest#11, eligible_flights#70L, delayed_flights#71L, delay_rate_pct#72, mean_arrival_delay#73])
+            +- Exchange hashpartitioning(route_id#60, origin#8, dest#11, 16), ENSURE_REQUIREMENTS, [plan_id=26]
+               +- HashAggregate(keys=[route_id#60, origin#8, dest#11], functions=[partial_count(1), partial_sum(arrival_delayed_flag#64), partial_avg(arrival_delayed_flag#64), partial_avg(arr_delay#25)], output=[route_id#60, origin#8, dest#11, count#85L, sum#86L, sum#87, count#88L, sum#89, count#90L])
+                  +- Project [origin#8, dest#11, arr_delay#25, route_id#60, arrival_delayed_flag#64]
+                     +- Filter (isnotnull(arrival_eligible_flag#63) AND (arrival_eligible_flag#63 = 1))
+                        +- FileScan csv [origin#8,dest#11,arr_delay#25,route_id#60,arrival_eligible_flag#63,arrival_delayed_flag#64] Batched: false, DataFilters: [isnotnull(arrival_eligible_flag#63), (arrival_eligible_flag#63 = 1)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...
+

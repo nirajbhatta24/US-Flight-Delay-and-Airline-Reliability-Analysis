@@ -1,0 +1,12 @@
+*(3) Sort [delay_rate_pct#1636 DESC NULLS LAST, route_id#1427 ASC NULLS FIRST], true, 0
++- Exchange rangepartitioning(delay_rate_pct#1636 DESC NULLS LAST, route_id#1427 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=529]
+   +- *(2) Filter (eligible_flights#1634L >= 50)
+      +- *(2) HashAggregate(keys=[route_id#1427, origin#1375, dest#1378], functions=[count(1), sum(arrival_delayed_flag#1431), avg(arrival_delayed_flag#1431), avg(arr_delay#1392)], output=[route_id#1427, origin#1375, dest#1378, eligible_flights#1634L, delayed_flights#1635L, delay_rate_pct#1636, mean_arrival_delay#1637])
+         +- Exchange hashpartitioning(route_id#1427, origin#1375, dest#1378, 4), ENSURE_REQUIREMENTS, [plan_id=524]
+            +- *(1) HashAggregate(keys=[route_id#1427, origin#1375, dest#1378], functions=[partial_count(1), partial_sum(arrival_delayed_flag#1431), partial_avg(arrival_delayed_flag#1431), partial_avg(arr_delay#1392)], output=[route_id#1427, origin#1375, dest#1378, count#1739L, sum#1740L, sum#1741, count#1742L, sum#1743, count#1744L])
+               +- *(1) Project [route_id#1427, origin#1375, dest#1378, arrival_delayed_flag#1431, arr_delay#1392]
+                  +- *(1) Filter (isnotnull(arrival_eligible_flag#1430) AND (arrival_eligible_flag#1430 = 1))
+                     +- InMemoryTableScan [arr_delay#1392, arrival_delayed_flag#1431, arrival_eligible_flag#1430, dest#1378, origin#1375, route_id#1427], [isnotnull(arrival_eligible_flag#1430), (arrival_eligible_flag#1430 = 1)]
+                           +- InMemoryRelation [route_id#1427, origin#1375, dest#1378, arrival_eligible_flag#1430, arrival_delayed_flag#1431, arr_delay#1392], StorageLevel(memory, 1 replicas)
+                                 +- *(1) Project [route_id#1427, origin#1375, dest#1378, arrival_eligible_flag#1430, arrival_delayed_flag#1431, arr_delay#1392]
+                                    +- FileScan csv [origin#1375,dest#1378,arr_delay#1392,route_id#1427,arrival_eligible_flag#1430,arrival_delayed_flag#1431] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...

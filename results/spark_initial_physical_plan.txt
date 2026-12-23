@@ -1,0 +1,63 @@
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- Sort (9)
+   +- Exchange (8)
+      +- Filter (7)
+         +- HashAggregate (6)
+            +- Exchange (5)
+               +- HashAggregate (4)
+                  +- Project (3)
+                     +- Filter (2)
+                        +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [6]: [origin#8, dest#11, arr_delay#25, route_id#60, arrival_eligible_flag#63, arrival_delayed_flag#64]
+Batched: false
+Location: InMemoryFileIndex [file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_analytical.csv]
+PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)]
+ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_delayed_flag:int>
+
+(2) Filter
+Input [6]: [origin#8, dest#11, arr_delay#25, route_id#60, arrival_eligible_flag#63, arrival_delayed_flag#64]
+Condition : (isnotnull(arrival_eligible_flag#63) AND (arrival_eligible_flag#63 = 1))
+
+(3) Project
+Output [5]: [origin#8, dest#11, arr_delay#25, route_id#60, arrival_delayed_flag#64]
+Input [6]: [origin#8, dest#11, arr_delay#25, route_id#60, arrival_eligible_flag#63, arrival_delayed_flag#64]
+
+(4) HashAggregate
+Input [5]: [origin#8, dest#11, arr_delay#25, route_id#60, arrival_delayed_flag#64]
+Keys [3]: [route_id#60, origin#8, dest#11]
+Functions [4]: [partial_count(1), partial_sum(arrival_delayed_flag#64), partial_avg(arrival_delayed_flag#64), partial_avg(arr_delay#25)]
+Aggregate Attributes [6]: [count#79L, sum#80L, sum#81, count#82L, sum#83, count#84L]
+Results [9]: [route_id#60, origin#8, dest#11, count#85L, sum#86L, sum#87, count#88L, sum#89, count#90L]
+
+(5) Exchange
+Input [9]: [route_id#60, origin#8, dest#11, count#85L, sum#86L, sum#87, count#88L, sum#89, count#90L]
+Arguments: hashpartitioning(route_id#60, origin#8, dest#11, 16), ENSURE_REQUIREMENTS, [plan_id=26]
+
+(6) HashAggregate
+Input [9]: [route_id#60, origin#8, dest#11, count#85L, sum#86L, sum#87, count#88L, sum#89, count#90L]
+Keys [3]: [route_id#60, origin#8, dest#11]
+Functions [4]: [count(1), sum(arrival_delayed_flag#64), avg(arrival_delayed_flag#64), avg(arr_delay#25)]
+Aggregate Attributes [4]: [count(1)#74L, sum(arrival_delayed_flag#64)#75L, avg(arrival_delayed_flag#64)#76, avg(arr_delay#25)#77]
+Results [7]: [route_id#60, origin#8, dest#11, count(1)#74L AS eligible_flights#70L, sum(arrival_delayed_flag#64)#75L AS delayed_flights#71L, round((avg(arrival_delayed_flag#64)#76 * 100.0), 4) AS delay_rate_pct#72, round(avg(arr_delay#25)#77, 4) AS mean_arrival_delay#73]
+
+(7) Filter
+Input [7]: [route_id#60, origin#8, dest#11, eligible_flights#70L, delayed_flights#71L, delay_rate_pct#72, mean_arrival_delay#73]
+Condition : (eligible_flights#70L >= 50)
+
+(8) Exchange
+Input [7]: [route_id#60, origin#8, dest#11, eligible_flights#70L, delayed_flights#71L, delay_rate_pct#72, mean_arrival_delay#73]
+Arguments: rangepartitioning(delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=30]
+
+(9) Sort
+Input [7]: [route_id#60, origin#8, dest#11, eligible_flights#70L, delayed_flights#71L, delay_rate_pct#72, mean_arrival_delay#73]
+Arguments: [delay_rate_pct#72 DESC NULLS LAST, route_id#60 ASC NULLS FIRST], true, 0
+
+(10) AdaptiveSparkPlan
+Output [7]: [route_id#60, origin#8, dest#11, eligible_flights#70L, delayed_flights#71L, delay_rate_pct#72, mean_arrival_delay#73]
+Arguments: isFinalPlan=false
+
+

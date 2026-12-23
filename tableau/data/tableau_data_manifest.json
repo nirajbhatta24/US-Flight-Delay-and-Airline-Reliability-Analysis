@@ -1,0 +1,114 @@
+[
+    {
+        "filename": "flights_analytical.csv",
+        "relative_path": "data/processed/flights_analytical.csv",
+        "records": 500000,
+        "attributes": 70,
+        "purpose": "Main flight reliability analysis"
+    },
+    {
+        "filename": "ml_experiments.csv",
+        "relative_path": "tableau/data/ml_experiments.csv",
+        "records": 14,
+        "attributes": 21,
+        "purpose": "Comparison of all 14 trained configurations"
+    },
+    {
+        "filename": "ml_threshold_sweep.csv",
+        "relative_path": "tableau/data/ml_threshold_sweep.csv",
+        "records": 396,
+        "attributes": 13,
+        "purpose": "Precision, recall and F1 by threshold"
+    },
+    {
+        "filename": "ml_candidate_comparison.csv",
+        "relative_path": "tableau/data/ml_candidate_comparison.csv",
+        "records": 8,
+        "attributes": 17,
+        "purpose": "Default versus optimized classification performance"
+    },
+    {
+        "filename": "ml_final_evaluation.csv",
+        "relative_path": "tableau/data/ml_final_evaluation.csv",
+        "records": 6,
+        "attributes": 14,
+        "purpose": "Final model and statistical benchmark evaluation"
+    },
+    {
+        "filename": "ml_test_predictions.csv",
+        "relative_path": "tableau/data/ml_test_predictions.csv",
+        "records": 73149,
+        "attributes": 18,
+        "purpose": "Flight-level independent test predictions"
+    },
+    {
+        "filename": "ml_numerical_coefficients.csv",
+        "relative_path": "tableau/data/ml_numerical_coefficients.csv",
+        "records": 6,
+        "attributes": 4,
+        "purpose": "Numerical feature interpretation"
+    },
+    {
+        "filename": "ml_categorical_coefficients.csv",
+        "relative_path": "tableau/data/ml_categorical_coefficients.csv",
+        "records": 749,
+        "attributes": 6,
+        "purpose": "Categorical odds ratio comparisons"
+    },
+    {
+        "filename": "ml_group_performance.csv",
+        "relative_path": "tableau/data/ml_group_performance.csv",
+        "records": 740,
+        "attributes": 15,
+        "purpose": "Monthly, airline, hourly and airport prediction errors"
+    },
+    {
+        "filename": "ml_calibration_bins.csv",
+        "relative_path": "tableau/data/ml_calibration_bins.csv",
+        "records": 6,
+        "attributes": 7,
+        "purpose": "Predicted versus observed delay probability"
+    },
+    {
+        "filename": "ml_calibration_summary.csv",
+        "relative_path": "tableau/data/ml_calibration_summary.csv",
+        "records": 1,
+        "attributes": 5,
+        "purpose": "Brier score and calibration statistics"
+    },
+    {
+        "filename": "spark_partitioning.csv",
+        "relative_path": "tableau/data/spark_partitioning.csv",
+        "records": 5,
+        "attributes": 10,
+        "purpose": "Shuffle partition performance"
+    },
+    {
+        "filename": "spark_caching.csv",
+        "relative_path": "tableau/data/spark_caching.csv",
+        "records": 3,
+        "attributes": 13,
+        "purpose": "Caching and persistence performance"
+    },
+    {
+        "filename": "spark_scalability.csv",
+        "relative_path": "tableau/data/spark_scalability.csv",
+        "records": 4,
+        "attributes": 17,
+        "purpose": "Data volume scalability"
+    },
+    {
+        "filename": "spark_optimization.csv",
+        "relative_path": "tableau/data/spark_optimization.csv",
+        "records": 3,
+        "attributes": 5,
+        "purpose": "Overall computational performance improvements"
+    },
+    {
+        "filename": "spark_benchmark_runs.csv",
+        "relative_path": "tableau/data/spark_benchmark_runs.csv",
+        "records": 62,
+        "attributes": 6,
+        "purpose": "All 62 measured benchmark executions"
+    }
+]

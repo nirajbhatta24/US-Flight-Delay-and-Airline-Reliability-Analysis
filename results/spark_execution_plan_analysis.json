@@ -1,0 +1,140 @@
+{
+    "spark_version": "4.3.0",
+    "spark_master": "local[4]",
+    "default_parallelism": 4,
+    "shuffle_partitions": 16,
+    "adaptive_query_execution": true,
+    "query": "SELECT\n            route_id,\n            origin,\n            dest,\n\n            COUNT(*) AS eligible_flights,\n\n            SUM(arrival_delayed_flag)\n                AS delayed_flights,\n\n            ROUND(\n                AVG(arrival_delayed_flag) * 100,\n                4\n            ) AS delay_rate_pct,\n\n            ROUND(\n                AVG(arr_delay),\n                4\n            ) AS mean_arrival_delay\n\n        FROM flights_analytical\n\n        WHERE arrival_eligible_flag = 1\n\n        GROUP BY\n            route_id,\n            origin,\n            dest\n\n        HAVING COUNT(*) >= 50\n\n        ORDER BY\n            delay_rate_pct DESC,\n            route_id ASC",
+    "supported_routes": 2953,
+    "covered_eligible_flights": 422199,
+    "plan_operator_occurrences": {
+        "Scan csv": {
+            "initial_plan_text_occurrences": 2,
+            "final_plan_text_occurrences": 3
+        },
+        "Filter": {
+            "initial_plan_text_occurrences": 5,
+            "final_plan_text_occurrences": 9
+        },
+        "Project": {
+            "initial_plan_text_occurrences": 2,
+            "final_plan_text_occurrences": 4
+        },
+        "HashAggregate": {
+            "initial_plan_text_occurrences": 4,
+            "final_plan_text_occurrences": 8
+        },
+        "Exchange": {
+            "initial_plan_text_occurrences": 4,
+            "final_plan_text_occurrences": 8
+        },
+        "Sort": {
+            "initial_plan_text_occurrences": 2,
+            "final_plan_text_occurrences": 4
+        },
+        "AdaptiveSparkPlan": {
+            "initial_plan_text_occurrences": 2,
+            "final_plan_text_occurrences": 2
+        },
+        "AQEShuffleRead": {
+            "initial_plan_text_occurrences": 0,
+            "final_plan_text_occurrences": 4
+        },
+        "ShuffleQueryStage": {
+            "initial_plan_text_occurrences": 0,
+            "final_plan_text_occurrences": 4
+        }
+    },
+    "top_routes": [
+        {
+            "route_id": "MSY-BOS",
+            "origin": "MSY",
+            "dest": "BOS",
+            "eligible_flights": 59,
+            "delayed_flights": 28,
+            "delay_rate_pct": 47.4576,
+            "mean_arrival_delay": 36.322
+        },
+        {
+            "route_id": "CHA-ORD",
+            "origin": "CHA",
+            "dest": "ORD",
+            "eligible_flights": 52,
+            "delayed_flights": 24,
+            "delay_rate_pct": 46.1538,
+            "mean_arrival_delay": 27.4423
+        },
+        {
+            "route_id": "HOU-FLL",
+            "origin": "HOU",
+            "dest": "FLL",
+            "eligible_flights": 55,
+            "delayed_flights": 25,
+            "delay_rate_pct": 45.4545,
+            "mean_arrival_delay": 21.6364
+        },
+        {
+            "route_id": "ORD-FSD",
+            "origin": "ORD",
+            "dest": "FSD",
+            "eligible_flights": 119,
+            "delayed_flights": 54,
+            "delay_rate_pct": 45.3782,
+            "mean_arrival_delay": 45.4454
+        },
+        {
+            "route_id": "DCA-CVG",
+            "origin": "DCA",
+            "dest": "CVG",
+            "eligible_flights": 67,
+            "delayed_flights": 30,
+            "delay_rate_pct": 44.7761,
+            "mean_arrival_delay": 34.6866
+        },
+        {
+            "route_id": "ORD-FNT",
+            "origin": "ORD",
+            "dest": "FNT",
+            "eligible_flights": 134,
+            "delayed_flights": 60,
+            "delay_rate_pct": 44.7761,
+            "mean_arrival_delay": 30.4627
+        },
+        {
+            "route_id": "HPN-DCA",
+            "origin": "HPN",
+            "dest": "DCA",
+            "eligible_flights": 77,
+            "delayed_flights": 34,
+            "delay_rate_pct": 44.1558,
+            "mean_arrival_delay": 29.0
+        },
+        {
+            "route_id": "FLL-AUS",
+            "origin": "FLL",
+            "dest": "AUS",
+            "eligible_flights": 68,
+            "delayed_flights": 30,
+            "delay_rate_pct": 44.1176,
+            "mean_arrival_delay": 16.6471
+        },
+        {
+            "route_id": "DCA-MHT",
+            "origin": "DCA",
+            "dest": "MHT",
+            "eligible_flights": 76,
+            "delayed_flights": 33,
+            "delay_rate_pct": 43.4211,
+            "mean_arrival_delay": 26.8816
+        },
+        {
+            "route_id": "ORD-PSP",
+            "origin": "ORD",
+            "dest": "PSP",
+            "eligible_flights": 53,
+            "delayed_flights": 23,
+            "delay_rate_pct": 43.3962,
+            "mean_arrival_delay": 16.7358
+        }
+    ]
+}

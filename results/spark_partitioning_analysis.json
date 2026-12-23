@@ -1,0 +1,237 @@
+{
+    "spark_version": "4.3.0",
+    "spark_master": "local[4]",
+    "default_parallelism": 4,
+    "dataset_records": 500000,
+    "input_partitions": 4,
+    "shuffle_configurations": [
+        4,
+        8,
+        16,
+        32,
+        64
+    ],
+    "repetitions": 3,
+    "adaptive_query_execution": false,
+    "input_cached": true,
+    "reference_shuffle_partitions": 16,
+    "input_partition_distribution": [
+        {
+            "partition_id": 0,
+            "flight_records": 128769,
+            "percentage": 25.7538
+        },
+        {
+            "partition_id": 1,
+            "flight_records": 126999,
+            "percentage": 25.3998
+        },
+        {
+            "partition_id": 2,
+            "flight_records": 128251,
+            "percentage": 25.6502
+        },
+        {
+            "partition_id": 3,
+            "flight_records": 115981,
+            "percentage": 23.1962
+        }
+    ],
+    "query": "SELECT\n            route_id,\n            origin,\n            dest,\n\n            COUNT(*) AS eligible_flights,\n\n            SUM(arrival_delayed_flag)\n                AS delayed_flights,\n\n            ROUND(\n                AVG(arrival_delayed_flag) * 100,\n                4\n            ) AS delay_rate_pct,\n\n            ROUND(\n                AVG(arr_delay),\n                4\n            ) AS mean_arrival_delay\n\n        FROM partition_benchmark_data\n\n        WHERE arrival_eligible_flag = 1\n\n        GROUP BY\n            route_id,\n            origin,\n            dest\n\n        HAVING COUNT(*) >= 50\n\n        ORDER BY\n            delay_rate_pct DESC,\n            route_id ASC",
+    "individual_experiments": [
+        {
+            "repetition": 1,
+            "shuffle_partitions": 32,
+            "execution_seconds": 2.9377959000412375,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 170195.6218241647
+        },
+        {
+            "repetition": 1,
+            "shuffle_partitions": 8,
+            "execution_seconds": 0.813523199991323,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 614610.6220515075
+        },
+        {
+            "repetition": 1,
+            "shuffle_partitions": 16,
+            "execution_seconds": 1.032851399970241,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 484096.7442309768
+        },
+        {
+            "repetition": 1,
+            "shuffle_partitions": 64,
+            "execution_seconds": 5.10430909995921,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 97956.45016952357
+        },
+        {
+            "repetition": 1,
+            "shuffle_partitions": 4,
+            "execution_seconds": 0.7068679999792948,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 707345.6430544964
+        },
+        {
+            "repetition": 2,
+            "shuffle_partitions": 32,
+            "execution_seconds": 2.4493237999267876,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 204137.9747401897
+        },
+        {
+            "repetition": 2,
+            "shuffle_partitions": 16,
+            "execution_seconds": 1.0961252000415698,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 456152.2716392597
+        },
+        {
+            "repetition": 2,
+            "shuffle_partitions": 4,
+            "execution_seconds": 0.5468913000077009,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 914258.4641462744
+        },
+        {
+            "repetition": 2,
+            "shuffle_partitions": 64,
+            "execution_seconds": 4.567573399981484,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 109467.31584040377
+        },
+        {
+            "repetition": 2,
+            "shuffle_partitions": 8,
+            "execution_seconds": 0.7827541000442579,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 638770.2088966756
+        },
+        {
+            "repetition": 3,
+            "shuffle_partitions": 32,
+            "execution_seconds": 2.8147396999411285,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 177636.31926975618
+        },
+        {
+            "repetition": 3,
+            "shuffle_partitions": 8,
+            "execution_seconds": 0.7904561000177637,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 632546.1970484682
+        },
+        {
+            "repetition": 3,
+            "shuffle_partitions": 16,
+            "execution_seconds": 2.043745100032538,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 244648.90459776006
+        },
+        {
+            "repetition": 3,
+            "shuffle_partitions": 4,
+            "execution_seconds": 0.7727887999499217,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 647007.3065660385
+        },
+        {
+            "repetition": 3,
+            "shuffle_partitions": 64,
+            "execution_seconds": 5.490352900000289,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 91068.82728794604
+        }
+    ],
+    "performance_summary": [
+        {
+            "shuffle_partitions": 4,
+            "repetitions": 3,
+            "mean_seconds": 0.6755160333123058,
+            "median_seconds": 0.7068679999792948,
+            "minimum_seconds": 0.5468913000077009,
+            "maximum_seconds": 0.7727887999499217,
+            "standard_deviation": 0.1161663870508694,
+            "median_records_per_second": 707345.6430544964,
+            "speedup_vs_16_partitions": 1.5506787689832853,
+            "time_reduction_percentage": 35.512111212068895
+        },
+        {
+            "shuffle_partitions": 8,
+            "repetitions": 3,
+            "mean_seconds": 0.7955778000177816,
+            "median_seconds": 0.7904561000177637,
+            "minimum_seconds": 0.7827541000442579,
+            "maximum_seconds": 0.813523199991323,
+            "standard_deviation": 0.01601119096306574,
+            "median_records_per_second": 632546.1970484682,
+            "speedup_vs_16_partitions": 1.3866996535505727,
+            "time_reduction_percentage": 27.88633086915745
+        },
+        {
+            "shuffle_partitions": 16,
+            "repetitions": 3,
+            "mean_seconds": 1.3909072333481163,
+            "median_seconds": 1.0961252000415698,
+            "minimum_seconds": 1.032851399970241,
+            "maximum_seconds": 2.043745100032538,
+            "standard_deviation": 0.5662586454763113,
+            "median_records_per_second": 456152.2716392597,
+            "speedup_vs_16_partitions": 1.0,
+            "time_reduction_percentage": 0.0
+        },
+        {
+            "shuffle_partitions": 32,
+            "repetitions": 3,
+            "mean_seconds": 2.7339531333030513,
+            "median_seconds": 2.8147396999411285,
+            "minimum_seconds": 2.4493237999267876,
+            "maximum_seconds": 2.9377959000412375,
+            "standard_deviation": 0.254059245372869,
+            "median_records_per_second": 177636.31926975618,
+            "speedup_vs_16_partitions": 0.3894232919884193,
+            "time_reduction_percentage": -156.78998164027078
+        },
+        {
+            "shuffle_partitions": 64,
+            "repetitions": 3,
+            "mean_seconds": 5.0540784666469944,
+            "median_seconds": 5.10430909995921,
+            "minimum_seconds": 4.567573399981484,
+            "maximum_seconds": 5.490352900000289,
+            "standard_deviation": 0.4634359058229614,
+            "median_records_per_second": 97956.45016952357,
+            "speedup_vs_16_partitions": 0.21474506707486216,
+            "time_reduction_percentage": -365.6684382190677
+        }
+    ],
+    "best_configuration": {
+        "shuffle_partitions": 4,
+        "repetitions": 3,
+        "mean_seconds": 0.6755160333123058,
+        "median_seconds": 0.7068679999792948,
+        "minimum_seconds": 0.5468913000077009,
+        "maximum_seconds": 0.7727887999499217,
+        "standard_deviation": 0.1161663870508694,
+        "median_records_per_second": 707345.6430544964,
+        "speedup_vs_16_partitions": 1.5506787689832853,
+        "time_reduction_percentage": 35.512111212068895
+    }
+}

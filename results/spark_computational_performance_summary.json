@@ -1,0 +1,382 @@
+{
+    "spark_version": "4.3.0",
+    "spark_master": "local[4]",
+    "total_measured_executions": 62,
+    "experiment_counts": {
+        "partitioning": 15,
+        "caching": 27,
+        "scalability": 20
+    },
+    "supported_routes": 2953,
+    "covered_eligible_flights": 422199,
+    "execution_plan_analysis": {
+        "spark_version": "4.3.0",
+        "spark_master": "local[4]",
+        "default_parallelism": 4,
+        "shuffle_partitions": 16,
+        "adaptive_query_execution": true,
+        "query": "SELECT\n            route_id,\n            origin,\n            dest,\n\n            COUNT(*) AS eligible_flights,\n\n            SUM(arrival_delayed_flag)\n                AS delayed_flights,\n\n            ROUND(\n                AVG(arrival_delayed_flag) * 100,\n                4\n            ) AS delay_rate_pct,\n\n            ROUND(\n                AVG(arr_delay),\n                4\n            ) AS mean_arrival_delay\n\n        FROM flights_analytical\n\n        WHERE arrival_eligible_flag = 1\n\n        GROUP BY\n            route_id,\n            origin,\n            dest\n\n        HAVING COUNT(*) >= 50\n\n        ORDER BY\n            delay_rate_pct DESC,\n            route_id ASC",
+        "supported_routes": 2953,
+        "covered_eligible_flights": 422199,
+        "plan_operator_occurrences": {
+            "Scan csv": {
+                "initial_plan_text_occurrences": 2,
+                "final_plan_text_occurrences": 3
+            },
+            "Filter": {
+                "initial_plan_text_occurrences": 5,
+                "final_plan_text_occurrences": 9
+            },
+            "Project": {
+                "initial_plan_text_occurrences": 2,
+                "final_plan_text_occurrences": 4
+            },
+            "HashAggregate": {
+                "initial_plan_text_occurrences": 4,
+                "final_plan_text_occurrences": 8
+            },
+            "Exchange": {
+                "initial_plan_text_occurrences": 4,
+                "final_plan_text_occurrences": 8
+            },
+            "Sort": {
+                "initial_plan_text_occurrences": 2,
+                "final_plan_text_occurrences": 4
+            },
+            "AdaptiveSparkPlan": {
+                "initial_plan_text_occurrences": 2,
+                "final_plan_text_occurrences": 2
+            },
+            "AQEShuffleRead": {
+                "initial_plan_text_occurrences": 0,
+                "final_plan_text_occurrences": 4
+            },
+            "ShuffleQueryStage": {
+                "initial_plan_text_occurrences": 0,
+                "final_plan_text_occurrences": 4
+            }
+        },
+        "top_routes": [
+            {
+                "route_id": "MSY-BOS",
+                "origin": "MSY",
+                "dest": "BOS",
+                "eligible_flights": 59,
+                "delayed_flights": 28,
+                "delay_rate_pct": 47.4576,
+                "mean_arrival_delay": 36.322
+            },
+            {
+                "route_id": "CHA-ORD",
+                "origin": "CHA",
+                "dest": "ORD",
+                "eligible_flights": 52,
+                "delayed_flights": 24,
+                "delay_rate_pct": 46.1538,
+                "mean_arrival_delay": 27.4423
+            },
+            {
+                "route_id": "HOU-FLL",
+                "origin": "HOU",
+                "dest": "FLL",
+                "eligible_flights": 55,
+                "delayed_flights": 25,
+                "delay_rate_pct": 45.4545,
+                "mean_arrival_delay": 21.6364
+            },
+            {
+                "route_id": "ORD-FSD",
+                "origin": "ORD",
+                "dest": "FSD",
+                "eligible_flights": 119,
+                "delayed_flights": 54,
+                "delay_rate_pct": 45.3782,
+                "mean_arrival_delay": 45.4454
+            },
+            {
+                "route_id": "DCA-CVG",
+                "origin": "DCA",
+                "dest": "CVG",
+                "eligible_flights": 67,
+                "delayed_flights": 30,
+                "delay_rate_pct": 44.7761,
+                "mean_arrival_delay": 34.6866
+            },
+            {
+                "route_id": "ORD-FNT",
+                "origin": "ORD",
+                "dest": "FNT",
+                "eligible_flights": 134,
+                "delayed_flights": 60,
+                "delay_rate_pct": 44.7761,
+                "mean_arrival_delay": 30.4627
+            },
+            {
+                "route_id": "HPN-DCA",
+                "origin": "HPN",
+                "dest": "DCA",
+                "eligible_flights": 77,
+                "delayed_flights": 34,
+                "delay_rate_pct": 44.1558,
+                "mean_arrival_delay": 29.0
+            },
+            {
+                "route_id": "FLL-AUS",
+                "origin": "FLL",
+                "dest": "AUS",
+                "eligible_flights": 68,
+                "delayed_flights": 30,
+                "delay_rate_pct": 44.1176,
+                "mean_arrival_delay": 16.6471
+            },
+            {
+                "route_id": "DCA-MHT",
+                "origin": "DCA",
+                "dest": "MHT",
+                "eligible_flights": 76,
+                "delayed_flights": 33,
+                "delay_rate_pct": 43.4211,
+                "mean_arrival_delay": 26.8816
+            },
+            {
+                "route_id": "ORD-PSP",
+                "origin": "ORD",
+                "dest": "PSP",
+                "eligible_flights": 53,
+                "delayed_flights": 23,
+                "delay_rate_pct": 43.3962,
+                "mean_arrival_delay": 16.7358
+            }
+        ]
+    },
+    "optimization_summary": [
+        {
+            "experiment": "Shuffle Partitioning",
+            "original_seconds": 1.0961252000415698,
+            "optimized_seconds": 0.7068679999792948,
+            "speedup": 1.5506787689832853,
+            "time_reduction_percentage": 35.512111212068895
+        },
+        {
+            "experiment": "Repeated Query Caching",
+            "original_seconds": 1.3392726000165567,
+            "optimized_seconds": 0.42467469989787787,
+            "speedup": 3.1536434836796574,
+            "time_reduction_percentage": 68.29064524334868
+        },
+        {
+            "experiment": "Three-Query Cached Workload",
+            "original_seconds": 3.767606000066735,
+            "optimized_seconds": 2.5862214998342097,
+            "speedup": 1.4567994273917597,
+            "time_reduction_percentage": 31.356370602754097
+        }
+    ],
+    "partitioning_summary": [
+        {
+            "shuffle_partitions": 4,
+            "repetitions": 3,
+            "mean_seconds": 0.6755160333123058,
+            "median_seconds": 0.7068679999792948,
+            "minimum_seconds": 0.5468913000077009,
+            "maximum_seconds": 0.7727887999499217,
+            "standard_deviation": 0.1161663870508694,
+            "median_records_per_second": 707345.6430544964,
+            "speedup_vs_16_partitions": 1.5506787689832853,
+            "time_reduction_percentage": 35.512111212068895
+        },
+        {
+            "shuffle_partitions": 8,
+            "repetitions": 3,
+            "mean_seconds": 0.7955778000177816,
+            "median_seconds": 0.7904561000177637,
+            "minimum_seconds": 0.7827541000442579,
+            "maximum_seconds": 0.813523199991323,
+            "standard_deviation": 0.01601119096306574,
+            "median_records_per_second": 632546.1970484682,
+            "speedup_vs_16_partitions": 1.3866996535505727,
+            "time_reduction_percentage": 27.88633086915745
+        },
+        {
+            "shuffle_partitions": 16,
+            "repetitions": 3,
+            "mean_seconds": 1.3909072333481163,
+            "median_seconds": 1.0961252000415698,
+            "minimum_seconds": 1.032851399970241,
+            "maximum_seconds": 2.043745100032538,
+            "standard_deviation": 0.5662586454763113,
+            "median_records_per_second": 456152.2716392597,
+            "speedup_vs_16_partitions": 1.0,
+            "time_reduction_percentage": 0.0
+        },
+        {
+            "shuffle_partitions": 32,
+            "repetitions": 3,
+            "mean_seconds": 2.7339531333030513,
+            "median_seconds": 2.8147396999411285,
+            "minimum_seconds": 2.4493237999267876,
+            "maximum_seconds": 2.9377959000412375,
+            "standard_deviation": 0.254059245372869,
+            "median_records_per_second": 177636.31926975618,
+            "speedup_vs_16_partitions": 0.3894232919884193,
+            "time_reduction_percentage": -156.78998164027078
+        },
+        {
+            "shuffle_partitions": 64,
+            "repetitions": 3,
+            "mean_seconds": 5.0540784666469944,
+            "median_seconds": 5.10430909995921,
+            "minimum_seconds": 4.567573399981484,
+            "maximum_seconds": 5.490352900000289,
+            "standard_deviation": 0.4634359058229614,
+            "median_records_per_second": 97956.45016952357,
+            "speedup_vs_16_partitions": 0.21474506707486216,
+            "time_reduction_percentage": -365.6684382190677
+        }
+    ],
+    "caching_summary": [
+        {
+            "storage_strategy": "NO_CACHE",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 0.0,
+            "mean_query_seconds": 1.3094455333323114,
+            "median_query_seconds": 1.3392726000165567,
+            "minimum_query_seconds": 1.1177665999857709,
+            "maximum_query_seconds": 1.542838599998504,
+            "standard_deviation": 0.12933512766826494,
+            "median_total_workload_seconds": 3.767606000066735,
+            "query_speedup": 1.0,
+            "query_time_reduction_pct": 0.0,
+            "total_workload_speedup": 1.0,
+            "break_even_queries": null
+        },
+        {
+            "storage_strategy": "MEMORY_ONLY",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 1.4021347999805585,
+            "mean_query_seconds": 0.49080285558011383,
+            "median_query_seconds": 0.4252427000319585,
+            "minimum_query_seconds": 0.3936498999828473,
+            "maximum_query_seconds": 0.653550099930726,
+            "standard_deviation": 0.11302100137207047,
+            "median_total_workload_seconds": 2.660616199951619,
+            "query_speedup": 3.1494311364214025,
+            "query_time_reduction_pct": 68.24823415138177,
+            "total_workload_speedup": 1.416065195775041,
+            "break_even_queries": 2
+        },
+        {
+            "storage_strategy": "MEMORY_AND_DISK",
+            "measured_queries": 9,
+            "median_cache_creation_seconds": 1.3827721999259666,
+            "mean_query_seconds": 0.44521920000099474,
+            "median_query_seconds": 0.42467469989787787,
+            "minimum_query_seconds": 0.3882891000248492,
+            "maximum_query_seconds": 0.5344245000742376,
+            "standard_deviation": 0.053015575946092644,
+            "median_total_workload_seconds": 2.5862214998342097,
+            "query_speedup": 3.1536434836796574,
+            "query_time_reduction_pct": 68.29064524334868,
+            "total_workload_speedup": 1.4567994273917597,
+            "break_even_queries": 2
+        }
+    ],
+    "scalability_summary": [
+        {
+            "dataset_records": 50000,
+            "dataset_percentage": 10.0,
+            "repetitions": 5,
+            "mean_seconds": 0.3919118199730292,
+            "median_seconds": 0.40019900002516806,
+            "minimum_seconds": 0.3099283999763429,
+            "maximum_seconds": 0.45920979999937117,
+            "standard_deviation": 0.05990700063351459,
+            "median_records_per_second": 124937.84341503991,
+            "eligible_flights": 48980,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "route_coverage_percentage": 5.414454879542671,
+            "data_growth_factor": 1.0,
+            "time_growth_factor": 1.0,
+            "linear_reference_seconds": 0.40019900002516806,
+            "throughput_growth_factor": 1.0
+        },
+        {
+            "dataset_records": 100000,
+            "dataset_percentage": 20.0,
+            "repetitions": 5,
+            "mean_seconds": 0.435828740010038,
+            "median_seconds": 0.4465271000517532,
+            "minimum_seconds": 0.3501806000713259,
+            "maximum_seconds": 0.5080779999261722,
+            "standard_deviation": 0.07308043156716826,
+            "median_records_per_second": 223950.57318673344,
+            "eligible_flights": 97912,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "route_coverage_percentage": 28.76562627665659,
+            "data_growth_factor": 2.0,
+            "time_growth_factor": 1.1157626581367561,
+            "linear_reference_seconds": 0.8003980000503361,
+            "throughput_growth_factor": 1.7924959088878787
+        },
+        {
+            "dataset_records": 250000,
+            "dataset_percentage": 50.0,
+            "repetitions": 5,
+            "mean_seconds": 0.49263044002000245,
+            "median_seconds": 0.4568098000017926,
+            "minimum_seconds": 0.36775309999939054,
+            "maximum_seconds": 0.69470720004756,
+            "standard_deviation": 0.13197732026893866,
+            "median_records_per_second": 547273.723109747,
+            "eligible_flights": 244827,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "route_coverage_percentage": 66.61683556143726,
+            "data_growth_factor": 5.0,
+            "time_growth_factor": 1.1414566252615932,
+            "linear_reference_seconds": 2.0009950001258403,
+            "throughput_growth_factor": 4.38036793457143
+        },
+        {
+            "dataset_records": 500000,
+            "dataset_percentage": 100.0,
+            "repetitions": 5,
+            "mean_seconds": 0.5500003200024366,
+            "median_seconds": 0.5736293999943882,
+            "minimum_seconds": 0.3779771000845358,
+            "maximum_seconds": 0.6647775999736041,
+            "standard_deviation": 0.10943640439138229,
+            "median_records_per_second": 871642.9109192999,
+            "eligible_flights": 489636,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "route_coverage_percentage": 86.22711565326078,
+            "data_growth_factor": 10.0,
+            "time_growth_factor": 1.4333604030952434,
+            "linear_reference_seconds": 4.001990000251681,
+            "throughput_growth_factor": 6.976612426578609
+        }
+    ],
+    "recommended_configuration": {
+        "spark_master": "local[4]",
+        "shuffle_partitions": 4,
+        "storage_strategy": "MEMORY_AND_DISK",
+        "estimated_cache_break_even_queries": 2,
+        "benchmark_aqe_enabled": false,
+        "scope": "Repeated route reliability aggregation on the local Spark environment"
+    },
+    "limitations": [
+        "Single-machine local Spark environment.",
+        "Maximum dataset size limited to 500000 records.",
+        "Scalability timings exclude dataset preparation.",
+        "Only required analytical columns were cached.",
+        "Operating system file cache was not cleared.",
+        "Adaptive Query Execution was disabled during benchmarks.",
+        "Qualifying route counts vary across dataset sizes.",
+        "Runtime warm-up effects may remain.",
+        "Disk fallback was not independently verified.",
+        "Observed performance improvements are workload-specific."
+    ]
+}

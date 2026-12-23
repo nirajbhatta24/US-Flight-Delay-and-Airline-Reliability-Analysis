@@ -1,0 +1,303 @@
+{
+    "spark_version": "4.3.0",
+    "spark_master": "local[4]",
+    "dataset_sizes": [
+        50000,
+        100000,
+        250000,
+        500000
+    ],
+    "input_partitions": 4,
+    "shuffle_partitions": 4,
+    "adaptive_query_execution": false,
+    "storage_strategy": "MEMORY_AND_DISK",
+    "sampling_method": "Deterministic nested hash subsets",
+    "random_seed": 42,
+    "repetitions": 5,
+    "reference_dataset_records": 50000,
+    "dataset_preparation": [
+        {
+            "dataset_records": 50000,
+            "input_partitions": 4,
+            "eligible_flights": 48980,
+            "preparation_seconds": 11.408721299958415
+        },
+        {
+            "dataset_records": 100000,
+            "input_partitions": 4,
+            "eligible_flights": 97912,
+            "preparation_seconds": 4.558177099912427
+        },
+        {
+            "dataset_records": 250000,
+            "input_partitions": 4,
+            "eligible_flights": 244827,
+            "preparation_seconds": 3.2668497998965904
+        },
+        {
+            "dataset_records": 500000,
+            "input_partitions": 4,
+            "eligible_flights": 489636,
+            "preparation_seconds": 3.7768881999654695
+        }
+    ],
+    "individual_experiments": [
+        {
+            "dataset_records": 250000,
+            "execution_seconds": 0.69470720004756,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "records_per_second": 359863.83901431406,
+            "repetition": 1
+        },
+        {
+            "dataset_records": 100000,
+            "execution_seconds": 0.5080779999261722,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "records_per_second": 196820.1733090801,
+            "repetition": 1
+        },
+        {
+            "dataset_records": 500000,
+            "execution_seconds": 0.5219973999774083,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 957859.1771178163,
+            "repetition": 1
+        },
+        {
+            "dataset_records": 50000,
+            "execution_seconds": 0.45920979999937117,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "records_per_second": 108882.69370572768,
+            "repetition": 1
+        },
+        {
+            "dataset_records": 500000,
+            "execution_seconds": 0.6647775999736041,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 752131.2391089188,
+            "repetition": 2
+        },
+        {
+            "dataset_records": 250000,
+            "execution_seconds": 0.5464510000310838,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "records_per_second": 457497.56151197315,
+            "repetition": 2
+        },
+        {
+            "dataset_records": 50000,
+            "execution_seconds": 0.43394359992817044,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "records_per_second": 115222.34688626902,
+            "repetition": 2
+        },
+        {
+            "dataset_records": 100000,
+            "execution_seconds": 0.4465271000517532,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "records_per_second": 223950.57318673344,
+            "repetition": 2
+        },
+        {
+            "dataset_records": 100000,
+            "execution_seconds": 0.5030931000364944,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "records_per_second": 198770.36674274798,
+            "repetition": 3
+        },
+        {
+            "dataset_records": 500000,
+            "execution_seconds": 0.6116200999822468,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 817500.9291135352,
+            "repetition": 3
+        },
+        {
+            "dataset_records": 250000,
+            "execution_seconds": 0.3974311000201851,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "records_per_second": 629039.8511523199,
+            "repetition": 3
+        },
+        {
+            "dataset_records": 50000,
+            "execution_seconds": 0.40019900002516806,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "records_per_second": 124937.84341503991,
+            "repetition": 3
+        },
+        {
+            "dataset_records": 100000,
+            "execution_seconds": 0.37126489996444434,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "records_per_second": 269349.45913167903,
+            "repetition": 4
+        },
+        {
+            "dataset_records": 250000,
+            "execution_seconds": 0.4568098000017926,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "records_per_second": 547273.723109747,
+            "repetition": 4
+        },
+        {
+            "dataset_records": 50000,
+            "execution_seconds": 0.3562782999360934,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "records_per_second": 140339.7288270676,
+            "repetition": 4
+        },
+        {
+            "dataset_records": 500000,
+            "execution_seconds": 0.5736293999943882,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 871642.9109192999,
+            "repetition": 4
+        },
+        {
+            "dataset_records": 100000,
+            "execution_seconds": 0.3501806000713259,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "records_per_second": 285566.93311860133,
+            "repetition": 5
+        },
+        {
+            "dataset_records": 250000,
+            "execution_seconds": 0.36775309999939054,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "records_per_second": 679803.922796067,
+            "repetition": 5
+        },
+        {
+            "dataset_records": 500000,
+            "execution_seconds": 0.3779771000845358,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "records_per_second": 1322831.4622451293,
+            "repetition": 5
+        },
+        {
+            "dataset_records": 50000,
+            "execution_seconds": 0.3099283999763429,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "records_per_second": 161327.584060759,
+            "repetition": 5
+        }
+    ],
+    "performance_summary": [
+        {
+            "dataset_records": 50000,
+            "dataset_percentage": 10.0,
+            "repetitions": 5,
+            "mean_seconds": 0.3919118199730292,
+            "median_seconds": 0.40019900002516806,
+            "minimum_seconds": 0.3099283999763429,
+            "maximum_seconds": 0.45920979999937117,
+            "standard_deviation": 0.05990700063351459,
+            "median_records_per_second": 124937.84341503991,
+            "eligible_flights": 48980,
+            "supported_routes": 44,
+            "covered_flights": 2652,
+            "route_coverage_percentage": 5.414454879542671,
+            "data_growth_factor": 1.0,
+            "time_growth_factor": 1.0,
+            "linear_reference_seconds": 0.40019900002516806,
+            "throughput_growth_factor": 1.0
+        },
+        {
+            "dataset_records": 100000,
+            "dataset_percentage": 20.0,
+            "repetitions": 5,
+            "mean_seconds": 0.435828740010038,
+            "median_seconds": 0.4465271000517532,
+            "minimum_seconds": 0.3501806000713259,
+            "maximum_seconds": 0.5080779999261722,
+            "standard_deviation": 0.07308043156716826,
+            "median_records_per_second": 223950.57318673344,
+            "eligible_flights": 97912,
+            "supported_routes": 384,
+            "covered_flights": 28165,
+            "route_coverage_percentage": 28.76562627665659,
+            "data_growth_factor": 2.0,
+            "time_growth_factor": 1.1157626581367561,
+            "linear_reference_seconds": 0.8003980000503361,
+            "throughput_growth_factor": 1.7924959088878787
+        },
+        {
+            "dataset_records": 250000,
+            "dataset_percentage": 50.0,
+            "repetitions": 5,
+            "mean_seconds": 0.49263044002000245,
+            "median_seconds": 0.4568098000017926,
+            "minimum_seconds": 0.36775309999939054,
+            "maximum_seconds": 0.69470720004756,
+            "standard_deviation": 0.13197732026893866,
+            "median_records_per_second": 547273.723109747,
+            "eligible_flights": 244827,
+            "supported_routes": 1600,
+            "covered_flights": 163096,
+            "route_coverage_percentage": 66.61683556143726,
+            "data_growth_factor": 5.0,
+            "time_growth_factor": 1.1414566252615932,
+            "linear_reference_seconds": 2.0009950001258403,
+            "throughput_growth_factor": 4.38036793457143
+        },
+        {
+            "dataset_records": 500000,
+            "dataset_percentage": 100.0,
+            "repetitions": 5,
+            "mean_seconds": 0.5500003200024366,
+            "median_seconds": 0.5736293999943882,
+            "minimum_seconds": 0.3779771000845358,
+            "maximum_seconds": 0.6647775999736041,
+            "standard_deviation": 0.10943640439138229,
+            "median_records_per_second": 871642.9109192999,
+            "eligible_flights": 489636,
+            "supported_routes": 2953,
+            "covered_flights": 422199,
+            "route_coverage_percentage": 86.22711565326078,
+            "data_growth_factor": 10.0,
+            "time_growth_factor": 1.4333604030952434,
+            "linear_reference_seconds": 4.001990000251681,
+            "throughput_growth_factor": 6.976612426578609
+        }
+    ],
+    "full_dataset_scalability": {
+        "dataset_records": 500000,
+        "dataset_percentage": 100.0,
+        "repetitions": 5,
+        "mean_seconds": 0.5500003200024366,
+        "median_seconds": 0.5736293999943882,
+        "minimum_seconds": 0.3779771000845358,
+        "maximum_seconds": 0.6647775999736041,
+        "standard_deviation": 0.10943640439138229,
+        "median_records_per_second": 871642.9109192999,
+        "eligible_flights": 489636,
+        "supported_routes": 2953,
+        "covered_flights": 422199,
+        "route_coverage_percentage": 86.22711565326078,
+        "data_growth_factor": 10.0,
+        "time_growth_factor": 1.4333604030952434,
+        "linear_reference_seconds": 4.001990000251681,
+        "throughput_growth_factor": 6.976612426578609
+    }
+}

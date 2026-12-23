@@ -1,0 +1,39 @@
+{
+    "evaluation_dataset": "Validation",
+    "training_records": 342562,
+    "validation_records": 73925,
+    "training_delay_prevalence": 0.22087388560319007,
+    "validation_delay_prevalence": 0.21809942509299965,
+    "benchmarks": [
+        {
+            "benchmark": "Majority Class",
+            "tn": 57802,
+            "fp": 0,
+            "fn": 16123,
+            "tp": 0,
+            "accuracy": 0.7819005749070004,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1_score": 0.0,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "pr_auc": 0.21809942509299965
+        },
+        {
+            "benchmark": "Always Delayed",
+            "tn": 0,
+            "fp": 57802,
+            "fn": 0,
+            "tp": 16123,
+            "accuracy": 0.21809942509299965,
+            "precision": 0.21809942509299965,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1_score": 0.3580979033404406,
+            "balanced_accuracy": 0.5,
+            "roc_auc": 0.5,
+            "pr_auc": 0.21809942509299965
+        }
+    ]
+}

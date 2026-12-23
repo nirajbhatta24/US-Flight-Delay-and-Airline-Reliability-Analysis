@@ -1,0 +1,9 @@
+*(3) Sort [delay_rate_pct#2421 DESC NULLS LAST, route_id#2408 ASC NULLS FIRST], true, 0
++- Exchange rangepartitioning(delay_rate_pct#2421 DESC NULLS LAST, route_id#2408 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=784]
+   +- *(2) Filter (eligible_flights#2419L >= 50)
+      +- *(2) HashAggregate(keys=[route_id#2408, origin#2356, dest#2359], functions=[count(1), sum(arrival_delayed_flag#2412), avg(arrival_delayed_flag#2412), avg(arr_delay#2373)], output=[route_id#2408, origin#2356, dest#2359, eligible_flights#2419L, delayed_flights#2420L, delay_rate_pct#2421, mean_arrival_delay#2422])
+         +- Exchange hashpartitioning(route_id#2408, origin#2356, dest#2359, 4), ENSURE_REQUIREMENTS, [plan_id=779]
+            +- *(1) HashAggregate(keys=[route_id#2408, origin#2356, dest#2359], functions=[partial_count(1), partial_sum(arrival_delayed_flag#2412), partial_avg(arrival_delayed_flag#2412), partial_avg(arr_delay#2373)], output=[route_id#2408, origin#2356, dest#2359, count#2434L, sum#2435L, sum#2436, count#2437L, sum#2438, count#2439L])
+               +- *(1) Project [route_id#2408, origin#2356, dest#2359, arrival_delayed_flag#2412, arr_delay#2373]
+                  +- *(1) Filter (isnotnull(arrival_eligible_flag#2411) AND (arrival_eligible_flag#2411 = 1))
+                     +- FileScan csv [origin#2356,dest#2359,arr_delay#2373,route_id#2408,arrival_eligible_flag#2411,arrival_delayed_flag#2412] Batched: false, DataFilters: [isnotnull(arrival_eligible_flag#2411), (arrival_eligible_flag#2411 = 1)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/Users/USER/Desktop/US_Flight_Analysis/data/processed/flights_..., PartitionFilters: [], PushedFilters: [IsNotNull(arrival_eligible_flag), EqualTo(arrival_eligible_flag,1)], ReadSchema: struct<origin:string,dest:string,arr_delay:int,route_id:string,arrival_eligible_flag:int,arrival_...
